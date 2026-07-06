@@ -14,7 +14,10 @@ class DataModule(pl.LightningDataModule):
         self.loader_config = loader_config
 
     def get_split(self, split, loader=True, shuffle=False):
-        datasets = self.get_data(split=split, **self.data_config)
+        data_config = dict(self.data_config)
+        data_config.pop('split', None)
+
+        datasets = self.get_data(split=split, **data_config)
 
         if not loader:
             return datasets
@@ -25,6 +28,10 @@ class DataModule(pl.LightningDataModule):
 
         if loader_config['num_workers'] == 0:
             loader_config['prefetch_factor'] = 2
+
+        # Limpa o config antes de passar para o DataLoader
+        if 'prefetch_factor' in loader_config and loader_config['num_workers'] == 0:
+            del loader_config['prefetch_factor']
 
         return torch.utils.data.DataLoader(dataset, shuffle=shuffle, **loader_config)
 

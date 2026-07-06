@@ -317,20 +317,28 @@ class Encoder(nn.Module):
         self.layers = nn.ModuleList(layers)
 
     def forward(self, batch):
-        b, n, _, _, _ = batch['image'].shape
+        # batch['image'] chega como [B, N, C, H, W]
+        # O flatten(0, 1) transforma em [B*N, C, H, W]
+        b, n, c, h, w = batch['image'].shape
+        image = batch['image'].flatten(0, 1)            
+        
+        I_inv = batch['intrinsics'].inverse()           # [B, N, 3, 3]
+        E_inv = batch['extrinsics'].inverse()           # [B, N, 4, 4]
 
-        image = batch['image'].flatten(0, 1)            # b n c h w
-        I_inv = batch['intrinsics'].inverse()           # b n 3 3
-        E_inv = batch['extrinsics'].inverse()           # b n 4 4
-
-        features = [self.down(y) for y in self.backbone(self.norm(image))]
-
-        x = self.bev_embedding.get_prior()              # d H W
-        x = repeat(x, '... -> b ...', b=b)              # b d H W
+        # Backbone extrai as features
+        features = self.backbone(self.norm(image))
+        
+        x = self.bev_embedding.get_prior()              # [D, H_bev, W_bev]
+        x = repeat(x, '... -> b ...', b=b)              # [B, D, H_bev, W_bev]
 
         for cross_view, feature, layer in zip(self.cross_views, features, self.layers):
-            feature = rearrange(feature, '(b n) ... -> b n ...', b=b, n=n)
+            # O feature que sai do backbone é [B*N, C_feat, H_feat, W_feat]
+            # O cross_view espera [B, N, C_feat, H_feat, W_feat]
+            feature = rearrange(feature, '(b n) c h w -> b n c h w', b=b, n=n)
 
+            # AQUI ESTÁ O AJUSTE DE RESOLUÇÃO:
+            # Se o cross_view reclamar de shape, é porque feat_height/width 
+            # não batem com o que foi inicializado no __init__ do CrossViewAttention
             x = cross_view(x, self.bev_embedding, feature, I_inv, E_inv)
             x = layer(x)
 

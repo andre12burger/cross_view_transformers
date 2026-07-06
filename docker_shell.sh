@@ -10,6 +10,7 @@ docker run -it --rm \
     --gpus all \
     --shm-size=16g \
     -v "$SCRIPT_DIR:/workspace" \
+    -v "/mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/indoor:/mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/indoor:ro" \
     -v "$SCRIPT_DIR/datasets:/workspace/datasets" \
     -v "$SCRIPT_DIR/logs:/workspace/logs" \
     -v "$SCRIPT_DIR/outputs:/workspace/outputs" \

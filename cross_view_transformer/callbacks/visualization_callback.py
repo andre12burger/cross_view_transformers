@@ -50,7 +50,13 @@ class VisualizationCallback(pl.Callback):
     @rank_zero_only
     def _visualize_batch(self, outputs: STEP_OUTPUT, trainer: pl.Trainer, batch_idx: int, prefix: str):
         for key, viz in self.visualizers.items():
-            self._log_image(viz(**outputs), f'{prefix}/{key}', trainer.logger)
+            try:
+                # Tentamos executar a visualização
+                self._log_image(viz(**outputs), f'{prefix}/{key}', trainer.logger)
+            except Exception as e:
+                # Se der erro (como o ValueError que você viu), apenas logamos 
+                # um aviso e o treinamento continua normalmente sem parar!
+                rank_zero_warn(f"Visualização pulada para o batch {batch_idx} devido a erro: {e}")
 
     def _log_image(self, image_batch, tag, logger):
         # PyTorch Lightning 2.0+ usa WandbLogger ou TensorBoardLogger

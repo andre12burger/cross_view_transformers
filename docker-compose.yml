@@ -14,6 +14,7 @@ services:
       - PYTHONPATH=/workspace
     volumes:
       - ./:/workspace
+      - /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/indoor:/mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/indoor:ro
       - ./datasets:/workspace/datasets
       - ./logs:/workspace/logs
       - ./outputs:/workspace/outputs

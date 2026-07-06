@@ -1,0 +1,11 @@
+# @package _global_
+defaults:
+  - override /model: cvt
+  - override /data: indoor    
+  - override /loss: default_loss
+  - override /metrics: default_metrics
+
+model:
+  outputs:
+    bev: [0, 9]
+

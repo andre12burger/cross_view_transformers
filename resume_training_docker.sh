@@ -57,6 +57,7 @@ docker run --rm \
     -v "$SCRIPT_DIR/logs:/workspace/logs" \
     -v "$SCRIPT_DIR/outputs:/workspace/outputs" \
     -v "$SCRIPT_DIR/.cache:/root/.cache" \
+    -v "/mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/indoor:/mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/indoor:ro" \
     -v "/mnt/f16be684-4842-4b90-acc9-6565e6bd9d83/automni/dataset/nuscenes:/mnt/f16be684-4842-4b90-acc9-6565e6bd9d83/automni/dataset/nuscenes:ro" \
     -w /workspace \
     -e WANDB_API_KEY="c7ff04049d5cd781e688f17ab60ada654f9323e3" \

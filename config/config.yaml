@@ -8,6 +8,8 @@ defaults:
   - loss: default_loss
   - metrics: default_metrics
 
+  - override /visualization: nuscenes_viz
+
 experiment:
   project: cross_view_transformers_test               # wandb project
   uuid: ${now:%m%d_%H%M%S}                            # model name
@@ -18,10 +20,10 @@ experiment:
   log_image_interval: 500
 
 loader:
-  batch_size: 4
-  num_workers: 4
+  batch_size: 1
+  num_workers: 0
   pin_memory: True
-  prefetch_factor: 4
+  # prefetch_factor: null
 
 # AdamW
 optimizer:

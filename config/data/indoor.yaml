@@ -1,0 +1,39 @@
+# config/data/indoor.yaml
+
+dataset: indoor
+dataset_dir: /workspace/datasets/indoor_consolidated
+labels_dir: /workspace/datasets/indoor_consolidated
+
+split: train
+batch_size: 1
+num_workers: 4
+
+# Ajuste fundamental para as suas 9 classes
+num_classes: 9 
+version: 'v1.0' 
+
+image:
+  h: 720
+  w: 1280
+  top_crop: 0
+
+bev:
+  h: 200
+  w: 200
+  h_meters: 100.0
+  w_meters: 100.0
+  offset: 0.0
+
+cameras: ['fisheye_left', 'fisheye_right', 'zed_left', 'zed_right']
+label_indices:
+  - [0]
+  - [1]
+  - [2]
+  - [3]
+  - [4]
+  - [5]
+  - [6]
+  - [7]
+  - [8]
+augment: 'none'
+
