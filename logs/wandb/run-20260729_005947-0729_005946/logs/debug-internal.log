@@ -1,0 +1,20 @@
+{"time":"2026-07-29T00:59:47.0523599Z","level":"INFO","msg":"wandb-core"}
+{"time":"2026-07-29T00:59:47.052516768Z","level":"INFO","msg":"stream: starting","core version":"0.28.0"}
+{"time":"2026-07-29T00:59:47.453588486Z","level":"INFO","msg":"stream: created new stream","id":"0729_005946"}
+{"time":"2026-07-29T00:59:47.453629091Z","level":"INFO","msg":"handler: started"}
+{"time":"2026-07-29T00:59:47.453824852Z","level":"INFO","msg":"stream: started"}
+{"time":"2026-07-29T00:59:47.45383922Z","level":"INFO","msg":"writer: started","stream_id":"0729_005946"}
+{"time":"2026-07-29T00:59:47.453842945Z","level":"INFO","msg":"sender: started"}
+{"time":"2026-07-29T00:59:48.1502094Z","level":"INFO","msg":"filestream: sending request","total_files":1,"console_offset":0,"console_lines":3}
+{"time":"2026-07-29T00:59:48.534587173Z","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":213}
+{"time":"2026-07-29T00:59:48.535747873Z","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":31}
+{"time":"2026-07-29T00:59:48.538622689Z","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":443}
+{"time":"2026-07-29T00:59:48.541299536Z","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":196}
+{"time":"2026-07-29T00:59:48.62853888Z","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-07-29T00:59:50.020947454Z","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-07-29T00:59:50.022168207Z","level":"INFO","msg":"filestream: sending request","total_files":2,"console_offset":2,"console_lines":562,"uploaded_len":5,"complete":true,"exit_code":1}
+{"time":"2026-07-29T00:59:50.417965799Z","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-07-29T00:59:50.418061783Z","level":"INFO","msg":"stream: finishing up"}
+{"time":"2026-07-29T00:59:50.418074942Z","level":"INFO","msg":"handler: closed"}
+{"time":"2026-07-29T00:59:50.418111925Z","level":"INFO","msg":"sender: closed"}
+{"time":"2026-07-29T00:59:50.418114799Z","level":"INFO","msg":"stream: all finished"}

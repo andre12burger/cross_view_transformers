@@ -1,0 +1,359 @@
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+`Trainer(limit_train_batches=1.0)` was configured so 100% of the batches per epoch will be used..
+`Trainer(limit_val_batches=1.0)` was configured so 100% of the batches will be used..
+`Trainer(val_check_interval=1.0)` was configured so validation will run at the end of the training epoch..
+[rank: 0] Global seed set to 2022
+Initializing distributed: GLOBAL_RANK: 0, MEMBER: 1/1
+----------------------------------------------------------------------------------------------------
+distributed_backend=nccl
+All distributed processes registered. Starting with 1 processes
+----------------------------------------------------------------------------------------------------
+
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+[2026-07-29 02:38:24,266][cross_view_transformer.callbacks.gitdiff_callback][INFO] -
+==================================================
+Not a git repository or git diff failed
+==================================================
+experiment:
+  project: cross_view_transformers_test
+  uuid: '0729_023821'
+  save_dir: /workspace/logs/
+  seed: 2022
+  checkpoint_interval: 1000
+  log_image_interval: 500
+loader:
+  batch_size: 4
+  num_workers: 0
+  pin_memory: true
+optimizer:
+  lr: 0.0001
+  weight_decay: 1.0e-07
+scheduler:
+  div_factor: 10
+  pct_start: 0.3
+  final_div_factor: 10
+  max_lr: 0.0001
+  total_steps: 210990
+  cycle_momentum: false
+trainer:
+  max_epochs: 30
+  log_every_n_steps: 50
+  accelerator: gpu
+  devices: -1
+  precision: 32
+  limit_train_batches: 1.0
+  limit_val_batches: 1.0
+  check_val_every_n_epoch: 1
+  val_check_interval: 1.0
+  num_sanity_val_steps: 0
+  gradient_clip_val: 5.0
+  sync_batchnorm: false
+model:
+  _target_: cross_view_transformer.model.cvt.CrossViewTransformer
+  dim_last: 64
+  outputs:
+    bev:
+    - 0
+    - 9
+  encoder:
+    _target_: cross_view_transformer.model.encoder.Encoder
+    dim: 128
+    scale: 1.0
+    middle:
+    - 2
+    - 2
+    backbone:
+      _target_: cross_view_transformer.model.backbones.efficientnet.EfficientNetExtractor
+      model_name: efficientnet-b0
+      layer_names:
+      - reduction_2
+      - reduction_4
+      image_height: 720
+      image_width: 1280
+    cross_view:
+      heads: 4
+      dim_head: 32
+      qkv_bias: true
+      skip: true
+      no_image_features: false
+      image_height: 720
+      image_width: 1280
+    bev_embedding:
+      sigma: 1.0
+      bev_height: 200
+      bev_width: 200
+      h_meters: 20.0
+      w_meters: 20.0
+      offset: 0.0
+      decoder_blocks:
+      - 128
+      - 128
+      - 64
+  decoder:
+    _target_: cross_view_transformer.model.decoder.Decoder
+    dim: 128
+    blocks:
+    - 128
+    - 128
+    - 64
+    residual: true
+    factor: 2
+data:
+  dataset: indoor
+  dataset_dir: /workspace/datasets/indoor_consolidated
+  labels_dir: /workspace/datasets/indoor_consolidated
+  split: train
+  batch_size: 1
+  num_workers: 4
+  num_classes: 9
+  version: v1.0
+  image:
+    h: 720
+    w: 1280
+    top_crop: 0
+  bev:
+    h: 200
+    w: 200
+    h_meters: 20.0
+    w_meters: 20.0
+    offset: 0.0
+  cameras:
+  - fisheye_left
+  - fisheye_right
+  - zed_left
+  - zed_right
+  label_indices:
+  - - 0
+  - - 1
+  - - 2
+  - - 3
+  - - 4
+  - - 5
+  - - 6
+  - - 7
+  - - 8
+  augment: strong
+visualization:
+  _target_: cross_view_transformer.visualizations.nuscenes_viz.NuScenesViz
+  label_indices:
+  - - 0
+  - - 1
+  - - 2
+  - - 3
+  - - 4
+  - - 5
+  - - 6
+  - - 7
+  - - 8
+loss:
+  bce_weight: 0.0
+  bce:
+    _target_: cross_view_transformer.losses.BinarySegmentationLoss
+    label_indices:
+    - - 0
+    - - 1
+    - - 2
+    - - 3
+    - - 4
+    - - 5
+    - - 6
+    - - 7
+    - - 8
+    gamma: 0.0
+    alpha: -1.0
+  focal_weight: 1.0
+  focal:
+    _target_: cross_view_transformer.losses.BinarySegmentationLoss
+    label_indices:
+    - - 0
+    - - 1
+    - - 2
+    - - 3
+    - - 4
+    - - 5
+    - - 6
+    - - 7
+    - - 8
+    gamma: 2.0
+    alpha: -1.0
+metrics:
+  iou:
+    _target_: cross_view_transformer.metrics.IoUMetric
+    label_indices:
+    - - 0
+    - - 1
+    - - 2
+    - - 3
+    - - 4
+    - - 5
+    - - 6
+    - - 7
+    - - 8
+
+==================================================
+
+  | Name      | Type                 | Params
+---------------------------------------------------
+0 | backbone  | CrossViewTransformer | 832 K
+1 | loss_func | MultipleLoss         | 0
+2 | metrics   | MetricCollection     | 0
+---------------------------------------------------
+832 K     Trainable params
+0         Non-trainable params
+832 K     Total params
+3.332     Total estimated model params size (MB)
+
+
+--- [DEBUG DOCKER INSPECT] ---
+Caminho recebido em self.root: /workspace/datasets/indoor_consolidated
+self.root existe? True
+Conteúdo da raiz self.root: ['record_2025-10-15_09-54-30', 'splits', 'DEBUG_record_2025-10-15_09-54-30_PC-front-only', 'record_2025-10-15_10-05-18', 'matrizes_finais_bev.json']
+Total de record_roots indexados: 3
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/DEBUG_record_2025-10-15_09-54-30_PC-front-only/data/fisheye_left tem 235 arquivos png.
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/DEBUG_record_2025-10-15_09-54-30_PC-front-only/data/fisheye_right tem 234 arquivos png.
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/DEBUG_record_2025-10-15_09-54-30_PC-front-only/data/zed_left tem 40 arquivos png.
+-> Total de frames únicos extraídos em DEBUG_record_2025-10-15_09-54-30_PC-front-only: 235
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/record_2025-10-15_09-54-30/data/fisheye_left tem 235 arquivos png.
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/record_2025-10-15_09-54-30/data/fisheye_right tem 235 arquivos png.
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/record_2025-10-15_09-54-30/data/zed_left tem 235 arquivos png.
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/record_2025-10-15_09-54-30/data/zed_right tem 235 arquivos png.
+-> Total de frames únicos extraídos em record_2025-10-15_09-54-30: 235
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/record_2025-10-15_10-05-18/data/fisheye_left tem 44 arquivos png.
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/record_2025-10-15_10-05-18/data/fisheye_right tem 44 arquivos png.
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/record_2025-10-15_10-05-18/data/zed_left tem 44 arquivos png.
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/record_2025-10-15_10-05-18/data/zed_right tem 44 arquivos png.
+-> Total de frames únicos extraídos em record_2025-10-15_10-05-18: 44
+Total de tokens lidos em train.txt: 307
+Total final de tokens validados para treino: 303
+--------------------------------
+/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:430: PossibleUserWarning: The dataloader, train_dataloader, does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` (try 10 which is the number of cpus on this machine) in the `DataLoader` init to improve performance.
+  rank_zero_warn(
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user.
+  warnings.warn(  # warn only once
+
+
+--- [DEBUG DOCKER INSPECT] ---
+Caminho recebido em self.root: /workspace/datasets/indoor_consolidated
+self.root existe? True
+Conteúdo da raiz self.root: ['record_2025-10-15_09-54-30', 'splits', 'DEBUG_record_2025-10-15_09-54-30_PC-front-only', 'record_2025-10-15_10-05-18', 'matrizes_finais_bev.json']
+Total de record_roots indexados: 3
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/DEBUG_record_2025-10-15_09-54-30_PC-front-only/data/fisheye_left tem 235 arquivos png.
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/DEBUG_record_2025-10-15_09-54-30_PC-front-only/data/fisheye_right tem 234 arquivos png.
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/DEBUG_record_2025-10-15_09-54-30_PC-front-only/data/zed_left tem 40 arquivos png.
+-> Total de frames únicos extraídos em DEBUG_record_2025-10-15_09-54-30_PC-front-only: 235
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/record_2025-10-15_09-54-30/data/fisheye_left tem 235 arquivos png.
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/record_2025-10-15_09-54-30/data/fisheye_right tem 235 arquivos png.
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/record_2025-10-15_09-54-30/data/zed_left tem 235 arquivos png.
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/record_2025-10-15_09-54-30/data/zed_right tem 235 arquivos png.
+-> Total de frames únicos extraídos em record_2025-10-15_09-54-30: 235
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/record_2025-10-15_10-05-18/data/fisheye_left tem 44 arquivos png.
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/record_2025-10-15_10-05-18/data/fisheye_right tem 44 arquivos png.
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/record_2025-10-15_10-05-18/data/zed_left tem 44 arquivos png.
+   Pasta /mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/indoor/record_2025-10-15_10-05-18/data/zed_right tem 44 arquivos png.
+-> Total de frames únicos extraídos em record_2025-10-15_10-05-18: 44
+Total de tokens lidos em val.txt: 307
+Total final de tokens validados para treino: 303
+--------------------------------
+/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:430: PossibleUserWarning: The dataloader, val_dataloader, does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` (try 10 which is the number of cpus on this machine) in the `DataLoader` init to improve performance.
+  rank_zero_warn(
+
+Epoch 0:   0%|          | 0/76 [00:00<?, ?it/s] 
+/opt/conda/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py:929: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/opt/conda/lib/python3.11/site-packages/torch/autograd/graph.py:829: UserWarning: Grad strides do not match bucket view strides. This may indicate grad was not created according to the gradient layout contract, or that the param's strides changed since DDP was constructed.  This is not an error, but may impair performance.
+grad.sizes() = [9, 64, 1, 1], strides() = [64, 1, 64, 64]
+bucket_view.sizes() = [9, 64, 1, 1], strides() = [64, 1, 1, 1] (Triggered internally at /pytorch/torch/csrc/distributed/c10d/reducer.cpp:334.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+Error executing job with overrides: ['+experiment=cvt_indoor_vehicle', 'data.dataset_dir=/workspace/datasets/indoor_consolidated', 'data.labels_dir=/workspace/datasets/indoor_consolidated', 'loader.num_workers=0']
+Traceback (most recent call last):
+  File "/workspace/scripts/train.py", line 83, in main
+    trainer.fit(model_module, datamodule=data_module, ckpt_path=ckpt_path)
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 520, in fit
+    call._call_and_handle_interrupt(
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/call.py", line 42, in _call_and_handle_interrupt
+    return trainer.strategy.launcher.launch(trainer_fn, *args, trainer=trainer, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/strategies/launchers/subprocess_script.py", line 92, in launch
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 559, in _fit_impl
+    self._run(model, ckpt_path=ckpt_path)
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 935, in _run
+    results = self._run_stage()
+              ^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 978, in _run_stage
+    self.fit_loop.run()
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/loops/fit_loop.py", line 201, in run
+    self.advance()
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/loops/fit_loop.py", line 354, in advance
+    self.epoch_loop.run(self._data_fetcher)
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/loops/training_epoch_loop.py", line 133, in run
+    self.advance(data_fetcher)
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/loops/training_epoch_loop.py", line 218, in advance
+    batch_output = self.automatic_optimization.run(trainer.optimizers[0], kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/loops/optimization/automatic.py", line 185, in run
+    self._optimizer_step(kwargs.get("batch_idx", 0), closure)
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/loops/optimization/automatic.py", line 261, in _optimizer_step
+    call._call_lightning_module_hook(
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/call.py", line 142, in _call_lightning_module_hook
+    output = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/core/module.py", line 1266, in optimizer_step
+    optimizer.step(closure=optimizer_closure)
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/core/optimizer.py", line 158, in step
+    step_output = self._strategy.optimizer_step(self._optimizer, closure, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/strategies/ddp.py", line 257, in optimizer_step
+    optimizer_output = super().optimizer_step(optimizer, closure, model, **kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/strategies/strategy.py", line 224, in optimizer_step
+    return self.precision_plugin.optimizer_step(optimizer, model=model, closure=closure, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 114, in optimizer_step
+    return optimizer.step(closure=closure, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/optim/lr_scheduler.py", line 133, in wrapper
+    return func.__get__(opt, opt.__class__)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/optim/optimizer.py", line 516, in wrapper
+    out = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/optim/optimizer.py", line 81, in _use_grad
+    ret = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/optim/adam.py", line 226, in step
+    loss = closure()
+           ^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 101, in _wrap_closure
+    closure_result = closure()
+                     ^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/loops/optimization/automatic.py", line 140, in __call__
+    self._result = self.closure(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/loops/optimization/automatic.py", line 135, in closure
+    self._backward_fn(step_output.closure_loss)
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/loops/optimization/automatic.py", line 233, in backward_fn
+    call._call_strategy_hook(self.trainer, "backward", loss, optimizer)
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/call.py", line 288, in _call_strategy_hook
+    output = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/strategies/strategy.py", line 199, in backward
+    self.precision_plugin.backward(closure_loss, self.lightning_module, optimizer, *args, **kwargs)
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 67, in backward
+    model.backward(tensor, *args, **kwargs)
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/core/module.py", line 1055, in backward
+    loss.backward(*args, **kwargs)
+  File "/opt/conda/lib/python3.11/site-packages/torch/_tensor.py", line 647, in backward
+    torch.autograd.backward(
+  File "/opt/conda/lib/python3.11/site-packages/torch/autograd/__init__.py", line 354, in backward
+    _engine_run_backward(
+  File "/opt/conda/lib/python3.11/site-packages/torch/autograd/graph.py", line 829, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 8.58 GiB. GPU 0 has a total capacity of 31.35 GiB of which 5.95 GiB is free. Including non-PyTorch memory, this process has 24.12 GiB memory in use. Of the allocated memory 21.40 GiB is allocated by PyTorch, and 1.58 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.

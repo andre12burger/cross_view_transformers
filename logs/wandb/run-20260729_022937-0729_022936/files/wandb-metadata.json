@@ -1,0 +1,19 @@
+{
+  "os": "Linux-7.0.0-28-generic-x86_64-with-glibc2.35",
+  "python": "CPython 3.11.13",
+  "startedAt": "2026-07-29T02:29:37.211116Z",
+  "args": [
+    "+experiment=cvt_indoor_vehicle",
+    "data.dataset_dir=/workspace/datasets/indoor_consolidated",
+    "data.labels_dir=/workspace/datasets/indoor_consolidated",
+    "loader.num_workers=0"
+  ],
+  "program": "/workspace/scripts/train.py",
+  "codePath": "scripts/train.py",
+  "codePathLocal": "scripts/train.py",
+  "email": "andreburger.furg@gmail.com",
+  "root": "/workspace/logs/",
+  "host": "8c9b88798fa5",
+  "executable": "/opt/conda/bin/python",
+  "writerId": "reuwil3bqlmmqe6sis5k67oq7v09juft"
+}

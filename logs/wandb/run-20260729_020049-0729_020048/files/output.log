@@ -1,0 +1,262 @@
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+`Trainer(limit_train_batches=1.0)` was configured so 100% of the batches per epoch will be used..
+`Trainer(limit_val_batches=1.0)` was configured so 100% of the batches will be used..
+`Trainer(val_check_interval=1.0)` was configured so validation will run at the end of the training epoch..
+[rank: 0] Global seed set to 2022
+Initializing distributed: GLOBAL_RANK: 0, MEMBER: 1/1
+----------------------------------------------------------------------------------------------------
+distributed_backend=nccl
+All distributed processes registered. Starting with 1 processes
+----------------------------------------------------------------------------------------------------
+
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+[2026-07-29 02:00:50,490][cross_view_transformer.callbacks.gitdiff_callback][INFO] -
+==================================================
+Not a git repository or git diff failed
+==================================================
+experiment:
+  project: cross_view_transformers_test
+  uuid: '0729_020048'
+  save_dir: /workspace/logs/
+  seed: 2022
+  checkpoint_interval: 1000
+  log_image_interval: 500
+loader:
+  batch_size: 16
+  num_workers: 0
+  pin_memory: true
+optimizer:
+  lr: 0.0001
+  weight_decay: 1.0e-07
+scheduler:
+  div_factor: 10
+  pct_start: 0.3
+  final_div_factor: 10
+  max_lr: 0.0001
+  total_steps: 210990
+  cycle_momentum: false
+trainer:
+  max_epochs: 30
+  log_every_n_steps: 50
+  accelerator: gpu
+  devices: -1
+  precision: 32
+  limit_train_batches: 1.0
+  limit_val_batches: 1.0
+  check_val_every_n_epoch: 1
+  val_check_interval: 1.0
+  num_sanity_val_steps: 0
+  gradient_clip_val: 5.0
+  sync_batchnorm: false
+model:
+  _target_: cross_view_transformer.model.cvt.CrossViewTransformer
+  dim_last: 64
+  outputs:
+    bev:
+    - 0
+    - 9
+  encoder:
+    _target_: cross_view_transformer.model.encoder.Encoder
+    dim: 128
+    scale: 1.0
+    middle:
+    - 2
+    - 2
+    backbone:
+      _target_: cross_view_transformer.model.backbones.efficientnet.EfficientNetExtractor
+      model_name: efficientnet-b0
+      layer_names:
+      - reduction_2
+      - reduction_4
+      image_height: 640
+      image_width: 360
+    cross_view:
+      heads: 4
+      dim_head: 32
+      qkv_bias: true
+      skip: true
+      no_image_features: false
+      image_height: 640
+      image_width: 360
+    bev_embedding:
+      sigma: 1.0
+      bev_height: 200
+      bev_width: 200
+      h_meters: 20.0
+      w_meters: 20.0
+      offset: 0.0
+      decoder_blocks:
+      - 128
+      - 128
+      - 64
+  decoder:
+    _target_: cross_view_transformer.model.decoder.Decoder
+    dim: 128
+    blocks:
+    - 128
+    - 128
+    - 64
+    residual: true
+    factor: 2
+data:
+  dataset: indoor
+  dataset_dir: /workspace/datasets/indoor_consolidated
+  labels_dir: /workspace/datasets/indoor_consolidated
+  split: train
+  batch_size: 1
+  num_workers: 4
+  num_classes: 9
+  version: v1.0
+  image:
+    h: 640
+    w: 360
+    top_crop: 0
+  bev:
+    h: 200
+    w: 200
+    h_meters: 20.0
+    w_meters: 20.0
+    offset: 0.0
+  cameras:
+  - fisheye_left
+  - fisheye_right
+  - zed_left
+  - zed_right
+  label_indices:
+  - - 0
+  - - 1
+  - - 2
+  - - 3
+  - - 4
+  - - 5
+  - - 6
+  - - 7
+  - - 8
+  augment: strong
+visualization:
+  _target_: cross_view_transformer.visualizations.nuscenes_viz.NuScenesViz
+  label_indices:
+  - - 0
+  - - 1
+  - - 2
+  - - 3
+  - - 4
+  - - 5
+  - - 6
+  - - 7
+  - - 8
+loss:
+  bce_weight: 0.0
+  bce:
+    _target_: cross_view_transformer.losses.BinarySegmentationLoss
+    label_indices:
+    - - 0
+    - - 1
+    - - 2
+    - - 3
+    - - 4
+    - - 5
+    - - 6
+    - - 7
+    - - 8
+    gamma: 0.0
+    alpha: -1.0
+  focal_weight: 1.0
+  focal:
+    _target_: cross_view_transformer.losses.BinarySegmentationLoss
+    label_indices:
+    - - 0
+    - - 1
+    - - 2
+    - - 3
+    - - 4
+    - - 5
+    - - 6
+    - - 7
+    - - 8
+    gamma: 2.0
+    alpha: -1.0
+metrics:
+  iou:
+    _target_: cross_view_transformer.metrics.IoUMetric
+    label_indices:
+    - - 0
+    - - 1
+    - - 2
+    - - 3
+    - - 4
+    - - 5
+    - - 6
+    - - 7
+    - - 8
+
+==================================================
+
+  | Name      | Type                 | Params
+---------------------------------------------------
+0 | backbone  | CrossViewTransformer | 832 K
+1 | loss_func | MultipleLoss         | 0
+2 | metrics   | MetricCollection     | 0
+---------------------------------------------------
+832 K     Trainable params
+0         Non-trainable params
+832 K     Total params
+3.332     Total estimated model params size (MB)
+
+[DEBUG_record_2025-10-15_09-54-30_PC-front-only] Indexados 0 frames.
+[record_2025-10-15_09-54-30] Indexados 0 frames.
+[record_2025-10-15_10-05-18] Indexados 0 frames.
+
+Total de tokens validados: 0 de 307
+Error executing job with overrides: ['+experiment=cvt_indoor_vehicle', 'data.dataset_dir=/workspace/datasets/indoor_consolidated', 'data.labels_dir=/workspace/datasets/indoor_consolidated', 'loader.num_workers=0']
+Traceback (most recent call last):
+  File "/workspace/scripts/train.py", line 83, in main
+    trainer.fit(model_module, datamodule=data_module, ckpt_path=ckpt_path)
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 520, in fit
+    call._call_and_handle_interrupt(
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/call.py", line 42, in _call_and_handle_interrupt
+    return trainer.strategy.launcher.launch(trainer_fn, *args, trainer=trainer, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/strategies/launchers/subprocess_script.py", line 92, in launch
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 559, in _fit_impl
+    self._run(model, ckpt_path=ckpt_path)
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 935, in _run
+    results = self._run_stage()
+              ^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 978, in _run_stage
+    self.fit_loop.run()
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/loops/fit_loop.py", line 193, in run
+    self.setup_data()
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/loops/fit_loop.py", line 221, in setup_data
+    train_dataloader = _request_dataloader(source)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/data_connector.py", line 328, in _request_dataloader
+    return data_source.dataloader()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/data_connector.py", line 298, in dataloader
+    return call._call_lightning_datamodule_hook(self.instance.trainer, self.name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/call.py", line 162, in _call_lightning_datamodule_hook
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/cross_view_transformer/data/data_module.py", line 39, in train_dataloader
+    return self.get_split('train', loader=True, shuffle=shuffle)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/cross_view_transformer/data/data_module.py", line 36, in get_split
+    return torch.utils.data.DataLoader(dataset, shuffle=shuffle, **loader_config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/lightning_fabric/utilities/data.py", line 330, in wrapper
+    init(obj, *args, **kwargs)
+  File "/opt/conda/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 388, in __init__
+    sampler = RandomSampler(dataset, generator=generator)  # type: ignore[arg-type]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/utils/data/sampler.py", line 156, in __init__
+    raise ValueError(
+ValueError: num_samples should be a positive integer value, but got num_samples=0
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.

@@ -1,12 +1,40 @@
+# =========================
+# Datasets e Pesos de Modelos (Crítico)
+# =========================
+datasets/
+#data/
+*.npz
+*.pth
+*.pt
+*.ckpt
+*.onnx
+
+# =========================
+# Ambientes Virtuais
+# =========================
+.venv/
+venv/
+env/
+
+# =========================
+# Python e Jupyter
+# =========================
 *.pyc
 __pycache__/
 *.egg-info/
+.ipynb_checkpoints/
 
-logs/
-outputs/
+# =========================
+# Logs, Checkpoints e Outputs
+# =========================
+#logs/
+#outputs/
+#wandb/
+#lightning_logs/
+#runs/
 
-.ipynb_checkpoints
-.vscode
-.idea
-wandb
-outputs
+# =========================
+# Configurações Locais de IDE
+# =========================
+.vscode/
+.idea/

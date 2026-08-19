@@ -1,0 +1,4 @@
+- +experiment=cvt_indoor_vehicle
+- data.dataset_dir=/workspace/datasets/indoor_consolidated
+- data.labels_dir=/workspace/datasets/indoor_consolidated
+- loader.num_workers=0

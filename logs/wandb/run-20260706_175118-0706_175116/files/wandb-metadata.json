@@ -1,0 +1,19 @@
+{
+  "os": "Linux-6.17.0-35-generic-x86_64-with-glibc2.35",
+  "python": "CPython 3.11.13",
+  "startedAt": "2026-07-06T17:51:18.489598Z",
+  "args": [
+    "+experiment=cvt_indoor_vehicle",
+    "data.dataset_dir=/workspace/datasets/indoor_consolidated",
+    "data.labels_dir=/workspace/datasets/indoor_consolidated",
+    "+trainer.ckpt_path=/workspace/logs/cross_view_transformers_test/0701_171938/checkpoints/model.ckpt"
+  ],
+  "program": "/workspace/scripts/train.py",
+  "codePath": "scripts/train.py",
+  "codePathLocal": "scripts/train.py",
+  "email": "andreburger.furg@gmail.com",
+  "root": "/workspace/logs/",
+  "host": "97a2bf2847e5",
+  "executable": "/opt/conda/bin/python3",
+  "writerId": "xsa3kcgvwak6vxwsxh01aezvwaajgl7p"
+}

@@ -1,0 +1,564 @@
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+`Trainer(limit_train_batches=1.0)` was configured so 100% of the batches per epoch will be used..
+`Trainer(limit_val_batches=1.0)` was configured so 100% of the batches will be used..
+`Trainer(val_check_interval=1.0)` was configured so validation will run at the end of the training epoch..
+[rank: 0] Global seed set to 2022
+Initializing distributed: GLOBAL_RANK: 0, MEMBER: 1/1
+----------------------------------------------------------------------------------------------------
+distributed_backend=nccl
+All distributed processes registered. Starting with 1 processes
+----------------------------------------------------------------------------------------------------
+
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+[2026-07-29 01:28:47,976][cross_view_transformer.callbacks.gitdiff_callback][INFO] -
+==================================================
+Not a git repository or git diff failed
+==================================================
+experiment:
+  project: cross_view_transformers_test
+  uuid: '0729_012845'
+  save_dir: /workspace/logs/
+  seed: 2022
+  checkpoint_interval: 1000
+  log_image_interval: 500
+loader:
+  batch_size: 16
+  num_workers: 0
+  pin_memory: true
+optimizer:
+  lr: 0.0001
+  weight_decay: 1.0e-07
+scheduler:
+  div_factor: 10
+  pct_start: 0.3
+  final_div_factor: 10
+  max_lr: 0.0001
+  total_steps: 210990
+  cycle_momentum: false
+trainer:
+  max_epochs: 30
+  log_every_n_steps: 50
+  accelerator: gpu
+  devices: -1
+  precision: 32
+  limit_train_batches: 1.0
+  limit_val_batches: 1.0
+  check_val_every_n_epoch: 1
+  val_check_interval: 1.0
+  num_sanity_val_steps: 0
+  gradient_clip_val: 5.0
+  sync_batchnorm: false
+model:
+  _target_: cross_view_transformer.model.cvt.CrossViewTransformer
+  dim_last: 64
+  outputs:
+    bev:
+    - 0
+    - 9
+  encoder:
+    _target_: cross_view_transformer.model.encoder.Encoder
+    dim: 128
+    scale: 1.0
+    middle:
+    - 2
+    - 2
+    backbone:
+      _target_: cross_view_transformer.model.backbones.efficientnet.EfficientNetExtractor
+      model_name: efficientnet-b0
+      layer_names:
+      - reduction_2
+      - reduction_4
+      image_height: 640
+      image_width: 360
+    cross_view:
+      heads: 4
+      dim_head: 32
+      qkv_bias: true
+      skip: true
+      no_image_features: false
+      image_height: 640
+      image_width: 360
+    bev_embedding:
+      sigma: 1.0
+      bev_height: 200
+      bev_width: 200
+      h_meters: 20.0
+      w_meters: 20.0
+      offset: 0.0
+      decoder_blocks:
+      - 128
+      - 128
+      - 64
+  decoder:
+    _target_: cross_view_transformer.model.decoder.Decoder
+    dim: 128
+    blocks:
+    - 128
+    - 128
+    - 64
+    residual: true
+    factor: 2
+data:
+  dataset: indoor
+  dataset_dir: /workspace/datasets/indoor_consolidated
+  labels_dir: /workspace/datasets/indoor_consolidated
+  split: train
+  batch_size: 1
+  num_workers: 4
+  num_classes: 9
+  version: v1.0
+  image:
+    h: 640
+    w: 360
+    top_crop: 0
+  bev:
+    h: 200
+    w: 200
+    h_meters: 20.0
+    w_meters: 20.0
+    offset: 0.0
+  cameras:
+  - fisheye_left
+  - fisheye_right
+  - zed_left
+  - zed_right
+  label_indices:
+  - - 0
+  - - 1
+  - - 2
+  - - 3
+  - - 4
+  - - 5
+  - - 6
+  - - 7
+  - - 8
+  augment: strong
+visualization:
+  _target_: cross_view_transformer.visualizations.nuscenes_viz.NuScenesViz
+  label_indices:
+  - - 0
+  - - 1
+  - - 2
+  - - 3
+  - - 4
+  - - 5
+  - - 6
+  - - 7
+  - - 8
+loss:
+  bce_weight: 0.0
+  bce:
+    _target_: cross_view_transformer.losses.BinarySegmentationLoss
+    label_indices:
+    - - 0
+    - - 1
+    - - 2
+    - - 3
+    - - 4
+    - - 5
+    - - 6
+    - - 7
+    - - 8
+    gamma: 0.0
+    alpha: -1.0
+  focal_weight: 1.0
+  focal:
+    _target_: cross_view_transformer.losses.BinarySegmentationLoss
+    label_indices:
+    - - 0
+    - - 1
+    - - 2
+    - - 3
+    - - 4
+    - - 5
+    - - 6
+    - - 7
+    - - 8
+    gamma: 2.0
+    alpha: -1.0
+metrics:
+  iou:
+    _target_: cross_view_transformer.metrics.IoUMetric
+    label_indices:
+    - - 0
+    - - 1
+    - - 2
+    - - 3
+    - - 4
+    - - 5
+    - - 6
+    - - 7
+    - - 8
+
+==================================================
+
+  | Name      | Type                 | Params
+---------------------------------------------------
+0 | backbone  | CrossViewTransformer | 832 K
+1 | loss_func | MultipleLoss         | 0
+2 | metrics   | MetricCollection     | 0
+---------------------------------------------------
+832 K     Trainable params
+0         Non-trainable params
+832 K     Total params
+3.332     Total estimated model params size (MB)
+
+Ignorando token 1760532874.7048566 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532874.8048615 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532876.5050747 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532876.7384636 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532878.6385596 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532878.7385647 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532879.3386238 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532881.4388196 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532881.6388297 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532882.1388516 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532883.9390597 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532884.1390657 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532885.0391047 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532887.3393316 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532887.6393437 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532887.7393556 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532890.3395886 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532890.6396027 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532891.2396297 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532893.4732265 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532894.0732527 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532895.4733148 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532895.5733197 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532896.1733468 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532898.4735737 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532898.5735776 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532898.7735868 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532898.8735907 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532902.4738758 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532902.5738788 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532904.4740956 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532904.5741007 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532906.7743337 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532906.8743386 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532907.1743536 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532907.2743576 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532911.4746897 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532911.5746946 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532911.7747066 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532914.8749826 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532915.0749936 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532917.0752177 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532917.2752275 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532917.4752367 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532917.5752416 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532921.2755506 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532921.5755637 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532923.0757627 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532923.7757998 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532923.9758086 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532925.7760217 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532925.9760306 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532926.1760447 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532928.7762947 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532928.9763048 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532929.1763155 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532929.5763347 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532932.5766087 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532932.7766178 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532933.0766315 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532935.5101266 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532935.6102576 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532935.7102606 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532938.5104008 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532938.6104047 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532940.4106185 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532941.2106576 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532941.3106656 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532943.4108927 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532943.6109025 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532944.1109266 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532946.4111648 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532947.0111938 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532947.3112087 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532949.6114476 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532949.7114518 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532949.9114616 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532952.9117346 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532953.0117407 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532953.2117496 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532953.3117547 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532957.6120896 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532957.7120945 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532959.6123137 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532959.7123187 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532960.4123657 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532962.3125718 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532963.3126206 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532963.7126408 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532965.7128646 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532965.9128737 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532966.4128976 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532968.5131288 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532969.3131766 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532969.5131927 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532971.7134087 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532972.3134387 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532972.4134436 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532972.7134588 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532975.7137318 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532975.9137416 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532976.0137537 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532976.2137566 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532979.7140527 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532979.9140637 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532980.0140676 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532982.6143208 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532982.7143257 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532983.3143566 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532985.4145837 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532986.0146136 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532986.2146227 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532989.0148876 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532989.3149025 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532991.3151286 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532991.4151306 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532991.6151407 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532994.7154167 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532995.4154518 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532996.6156356 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532997.0156558 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532999.3157697 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760532999.9159226 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533000.0159276 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533000.4159486 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533002.4160497 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533004.3162656 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533004.4162707 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533005.2163095 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533007.3165386 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533007.4165428 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533007.6165535 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533007.7165596 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533011.4168646 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533011.7168787 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533013.4170876 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533013.6170967 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533013.9171126 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533016.4173605 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533016.6173697 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533018.6175938 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533019.2176228 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533019.3176286 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533019.4176326 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533022.7179217 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533023.2179446 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533024.7180188 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533024.9180295 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533025.5181847 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533027.5182817 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533028.3184466 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533028.5184567 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533030.7185647 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533030.9185767 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533031.5187287 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533033.7188365 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533033.9188466 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533034.5188797 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533036.7191098 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533036.9191186 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533037.0191236 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533037.2191346 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533037.4525316 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533041.5528476 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533042.3530116 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533042.4530168 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533042.7530317 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533044.5531206 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533046.4533386 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533046.5533676 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533046.7533536 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533049.4536116 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533049.5536156 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533049.7536256 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533051.4537106 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533053.1539187 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533054.1539686 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533054.2539737 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533057.1542397 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533057.4542556 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533057.5542617 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533060.5545337 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533061.3545716 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533061.4545777 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533062.2547426 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533064.1548347 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533064.2548416 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533065.0550036 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533065.1550097 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533067.8551435 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533068.4552956 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533069.3553407 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533070.0553756 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533070.8554146 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533071.1554337 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533071.9555957 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533073.4556668 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533073.6556776 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533074.0556967 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533076.0559227 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533076.7559566 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533076.8559637 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533077.4559927 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533079.4562187 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533080.0562477 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533080.8562877 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533081.7564588 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533082.5564997 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533082.7565098 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533083.6565566 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533085.1567538 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533085.4567726 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533085.8567917 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533087.8570166 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533088.0570247 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533088.4570477 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533090.3571436 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533090.7572856 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533091.3573177 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533093.1574066 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533093.3574157 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533094.1575828 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533096.2576876 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533096.4576998 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533096.5577028 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533098.2579126 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533099.8579936 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533100.8581686 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533100.9581738 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533101.8582187 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533103.7916896 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533104.5917306 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533105.3918958 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533106.0919616 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533106.8919976 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533107.8920257 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533108.6921875 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533109.7922428 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533110.4922776 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533111.4924536 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533112.1924877 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533112.9925287 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533113.1925375 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533113.7925687 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533114.9927537 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533116.4928286 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533117.2928717 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533117.9930305 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533118.8930748 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533119.8931258 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533119.9931297 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533120.4931548 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533122.5933867 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533122.8933997 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533122.9934068 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533123.1934156 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533124.9936306 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533126.5937116 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533126.6937177 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533127.2937486 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533129.2939727 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533129.9940076 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533130.6940477 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533130.8941796 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533131.0941887 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533133.9943347 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533134.6944957 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533134.8945045 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533135.8945546 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533137.6947718 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533137.9947877 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533140.0948915 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533140.2949016 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533140.6950507 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533142.6951647 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533142.8951757 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533143.2951977 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533145.0954247 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533145.8954697 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533146.6955166 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533147.3956797 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533147.5956917 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533149.2957888 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533149.4957976 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533149.7958167 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533150.9960086 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533152.4960947 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533153.2961416 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533153.9963036 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533154.8963537 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533154.9963617 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533155.6964257 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533157.2966177 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533157.5966318 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533159.4967418 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533159.5967457 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533160.1967797 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533160.2969117 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533163.2970796 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533163.4970918 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533163.8972397 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533163.9972856 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533164.8972976 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533164.9973037 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533165.1973126 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533165.2973187 -> Não há imagens no diretório que correspondam a este timestamp.
+Ignorando token 1760533165.3973236 -> Não há imagens no diretório que correspondam a este timestamp.
+Error executing job with overrides: ['+experiment=cvt_indoor_vehicle', 'data.dataset_dir=/workspace/datasets/indoor_consolidated', 'data.labels_dir=/workspace/datasets/indoor_consolidated', 'loader.num_workers=0']
+Traceback (most recent call last):
+  File "/workspace/scripts/train.py", line 83, in main
+    trainer.fit(model_module, datamodule=data_module, ckpt_path=ckpt_path)
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 520, in fit
+    call._call_and_handle_interrupt(
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/call.py", line 42, in _call_and_handle_interrupt
+    return trainer.strategy.launcher.launch(trainer_fn, *args, trainer=trainer, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/strategies/launchers/subprocess_script.py", line 92, in launch
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 559, in _fit_impl
+    self._run(model, ckpt_path=ckpt_path)
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 935, in _run
+    results = self._run_stage()
+              ^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 978, in _run_stage
+    self.fit_loop.run()
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/loops/fit_loop.py", line 193, in run
+    self.setup_data()
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/loops/fit_loop.py", line 221, in setup_data
+    train_dataloader = _request_dataloader(source)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/data_connector.py", line 328, in _request_dataloader
+    return data_source.dataloader()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/data_connector.py", line 298, in dataloader
+    return call._call_lightning_datamodule_hook(self.instance.trainer, self.name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/call.py", line 162, in _call_lightning_datamodule_hook
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/cross_view_transformer/data/data_module.py", line 39, in train_dataloader
+    return self.get_split('train', loader=True, shuffle=shuffle)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/cross_view_transformer/data/data_module.py", line 36, in get_split
+    return torch.utils.data.DataLoader(dataset, shuffle=shuffle, **loader_config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/lightning_fabric/utilities/data.py", line 330, in wrapper
+    init(obj, *args, **kwargs)
+  File "/opt/conda/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 388, in __init__
+    sampler = RandomSampler(dataset, generator=generator)  # type: ignore[arg-type]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/utils/data/sampler.py", line 156, in __init__
+    raise ValueError(
+ValueError: num_samples should be a positive integer value, but got num_samples=0
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.

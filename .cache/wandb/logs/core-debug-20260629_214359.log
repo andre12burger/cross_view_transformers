@@ -1,0 +1,16 @@
+{"time":"2026-06-29T21:43:59.115127179Z","level":"INFO","msg":"main: starting server","port-filename":"/tmp/tmphuaiaq6q/port-45.txt","pid":45,"detached":false,"idle-timeout":600000000000,"log-level":0,"disable-analytics":false,"shutdown-on-parent-exit":false,"enable-dcgm-profiling":false}
+{"time":"2026-06-29T21:43:59.115423715Z","level":"INFO","msg":"server: will exit if parent process dies","ppid":45}
+{"time":"2026-06-29T21:43:59.115423082Z","level":"INFO","msg":"server: accepting connections","addr":{"Name":"/tmp/wandb-45-79-699173821/socket","Net":"unix"}}
+{"time":"2026-06-29T21:43:59.309687594Z","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"1(@)"}
+{"time":"2026-06-29T21:43:59.69555552Z","level":"INFO","msg":"handleInformInit: received","streamId":"0629_214358","id":"1(@)"}
+{"time":"2026-06-29T21:44:00.069379055Z","level":"INFO","msg":"handleInformInit: stream started","streamId":"0629_214358","id":"1(@)"}
+{"time":"2026-06-29T21:44:05.893088157Z","level":"INFO","msg":"connection: cancelling request","id":"1(@)","requestId":"ji758na1mhcp"}
+{"time":"2026-06-29T22:30:41.180414582Z","level":"INFO","msg":"handleInformTeardown: server teardown initiated","id":"1(@)"}
+{"time":"2026-06-29T22:30:41.180498302Z","level":"INFO","msg":"server is shutting down"}
+{"time":"2026-06-29T22:30:41.180540866Z","level":"INFO","msg":"server: listener closed","addr":{"Name":"/tmp/wandb-45-79-699173821/socket","Net":"unix"}}
+{"time":"2026-06-29T22:30:41.180567379Z","level":"INFO","msg":"connection: closing","id":"1(@)"}
+{"time":"2026-06-29T22:30:41.180613992Z","level":"INFO","msg":"connection: closed successfully","id":"1(@)"}
+{"time":"2026-06-29T22:30:41.180609733Z","level":"INFO","msg":"processOutgoingData: finished","id":"1(@)"}
+{"time":"2026-06-29T22:30:42.95309906Z","level":"INFO","msg":"handleInformTeardown: server shutdown complete","id":"1(@)"}
+{"time":"2026-06-29T22:30:42.953124261Z","level":"INFO","msg":"connection: ManageConnectionData: connection closed","id":"1(@)"}
+{"time":"2026-06-29T22:30:42.953134194Z","level":"INFO","msg":"server is closed"}

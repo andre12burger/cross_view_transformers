@@ -1,0 +1,15 @@
+{"time":"2026-07-01T16:38:30.820297339Z","level":"INFO","msg":"main: starting server","port-filename":"/tmp/tmpnjcy9w6v/port-45.txt","pid":45,"detached":false,"idle-timeout":600000000000,"log-level":0,"disable-analytics":false,"shutdown-on-parent-exit":false,"enable-dcgm-profiling":false}
+{"time":"2026-07-01T16:38:30.820587931Z","level":"INFO","msg":"server: will exit if parent process dies","ppid":45}
+{"time":"2026-07-01T16:38:30.820569467Z","level":"INFO","msg":"server: accepting connections","addr":{"Name":"/tmp/wandb-45-79-2955586687/socket","Net":"unix"}}
+{"time":"2026-07-01T16:38:31.014205108Z","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"1(@)"}
+{"time":"2026-07-01T16:38:31.348856423Z","level":"INFO","msg":"handleInformInit: received","streamId":"0701_163829","id":"1(@)"}
+{"time":"2026-07-01T16:38:31.732633419Z","level":"INFO","msg":"handleInformInit: stream started","streamId":"0701_163829","id":"1(@)"}
+{"time":"2026-07-01T16:38:33.323117811Z","level":"INFO","msg":"handleInformTeardown: server teardown initiated","id":"1(@)"}
+{"time":"2026-07-01T16:38:33.323160651Z","level":"INFO","msg":"server is shutting down"}
+{"time":"2026-07-01T16:38:33.323393016Z","level":"INFO","msg":"processOutgoingData: finished","id":"1(@)"}
+{"time":"2026-07-01T16:38:33.323153186Z","level":"INFO","msg":"connection: closing","id":"1(@)"}
+{"time":"2026-07-01T16:38:33.323416691Z","level":"INFO","msg":"connection: closed successfully","id":"1(@)"}
+{"time":"2026-07-01T16:38:33.323454404Z","level":"INFO","msg":"server: listener closed","addr":{"Name":"/tmp/wandb-45-79-2955586687/socket","Net":"unix"}}
+{"time":"2026-07-01T16:38:36.045403654Z","level":"INFO","msg":"handleInformTeardown: server shutdown complete","id":"1(@)"}
+{"time":"2026-07-01T16:38:36.045427591Z","level":"INFO","msg":"connection: ManageConnectionData: connection closed","id":"1(@)"}
+{"time":"2026-07-01T16:38:36.045434596Z","level":"INFO","msg":"server is closed"}

@@ -1,0 +1,183 @@
+[2026-08-12 02:52:02,499][__main__][INFO] - Searching /workspace/logs.
+[2026-08-12 02:52:04,795][cross_view_transformer.callbacks.gitdiff_callback][INFO] - 
+==================================================
+Not a git repository or git diff failed
+==================================================
+experiment:
+  project: cross_view_transformers_test
+  uuid: '0812_025200'
+  save_dir: /workspace/logs/
+  seed: 2022
+  checkpoint_interval: 1000
+  log_image_interval: 500
+loader:
+  batch_size: 1
+  num_workers: 0
+  pin_memory: true
+optimizer:
+  lr: 0.0001
+  weight_decay: 1.0e-07
+scheduler:
+  div_factor: 10
+  pct_start: 0.3
+  final_div_factor: 10
+  max_lr: 0.0001
+  total_steps: 210990
+  cycle_momentum: false
+trainer:
+  max_epochs: 30
+  log_every_n_steps: 50
+  accelerator: gpu
+  devices: -1
+  precision: 32
+  limit_train_batches: 1.0
+  limit_val_batches: 1.0
+  check_val_every_n_epoch: 1
+  val_check_interval: 1.0
+  num_sanity_val_steps: 0
+  gradient_clip_val: 5.0
+  sync_batchnorm: false
+model:
+  _target_: cross_view_transformer.model.cvt.CrossViewTransformer
+  dim_last: 64
+  outputs:
+    bev:
+    - 0
+    - 9
+  encoder:
+    _target_: cross_view_transformer.model.encoder.Encoder
+    dim: 128
+    scale: 1.0
+    middle:
+    - 2
+    - 2
+    backbone:
+      _target_: cross_view_transformer.model.backbones.efficientnet.EfficientNetExtractor
+      model_name: efficientnet-b0
+      layer_names:
+      - reduction_2
+      - reduction_4
+      image_height: 720
+      image_width: 1280
+    cross_view:
+      heads: 4
+      dim_head: 32
+      qkv_bias: true
+      skip: true
+      no_image_features: false
+      image_height: 720
+      image_width: 1280
+    bev_embedding:
+      sigma: 1.0
+      bev_height: 200
+      bev_width: 200
+      h_meters: 20.0
+      w_meters: 20.0
+      offset: 0.0
+      decoder_blocks:
+      - 128
+      - 128
+      - 64
+  decoder:
+    _target_: cross_view_transformer.model.decoder.Decoder
+    dim: 128
+    blocks:
+    - 128
+    - 128
+    - 64
+    residual: true
+    factor: 2
+data:
+  dataset: indoor
+  dataset_dir: /workspace/datasets/indoor_consolidated
+  labels_dir: /workspace/datasets/indoor_consolidated
+  split: train
+  batch_size: 1
+  num_workers: 4
+  num_classes: 9
+  version: v1.0
+  image:
+    h: 720
+    w: 1280
+    top_crop: 0
+  bev:
+    h: 200
+    w: 200
+    h_meters: 20.0
+    w_meters: 20.0
+    offset: 0.0
+  cameras:
+  - fisheye_left
+  - fisheye_right
+  - zed_left
+  - zed_right
+  label_indices:
+  - - 0
+  - - 1
+  - - 2
+  - - 3
+  - - 4
+  - - 5
+  - - 6
+  - - 7
+  - - 8
+  augment: strong
+visualization:
+  _target_: cross_view_transformer.visualizations.nuscenes_viz.NuScenesViz
+  label_indices:
+  - - 0
+  - - 1
+  - - 2
+  - - 3
+  - - 4
+  - - 5
+  - - 6
+  - - 7
+  - - 8
+loss:
+  bce_weight: 0.0
+  bce:
+    _target_: cross_view_transformer.losses.BinarySegmentationLoss
+    label_indices:
+    - - 0
+    - - 1
+    - - 2
+    - - 3
+    - - 4
+    - - 5
+    - - 6
+    - - 7
+    - - 8
+    gamma: 0.0
+    alpha: -1.0
+  focal_weight: 1.0
+  focal:
+    _target_: cross_view_transformer.losses.BinarySegmentationLoss
+    label_indices:
+    - - 0
+    - - 1
+    - - 2
+    - - 3
+    - - 4
+    - - 5
+    - - 6
+    - - 7
+    - - 8
+    gamma: 2.0
+    alpha: -1.0
+metrics:
+  iou:
+    _target_: cross_view_transformer.metrics.IoUMetric
+    label_indices:
+    - - 0
+    - - 1
+    - - 2
+    - - 3
+    - - 4
+    - - 5
+    - - 6
+    - - 7
+    - - 8
+
+==================================================
+

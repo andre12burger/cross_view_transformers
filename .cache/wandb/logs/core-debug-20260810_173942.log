@@ -1,0 +1,16 @@
+{"time":"2026-08-10T17:39:42.769886844Z","level":"INFO","msg":"main: starting server","port-filename":"/tmp/tmpir081lne/port-45.txt","pid":45,"detached":false,"idle-timeout":600000000000,"log-level":0,"disable-analytics":false,"shutdown-on-parent-exit":false,"enable-dcgm-profiling":false}
+{"time":"2026-08-10T17:39:42.770209441Z","level":"INFO","msg":"server: will exit if parent process dies","ppid":45}
+{"time":"2026-08-10T17:39:42.770200072Z","level":"INFO","msg":"server: accepting connections","addr":{"Name":"/tmp/wandb-45-79-1042975524/socket","Net":"unix"}}
+{"time":"2026-08-10T17:39:42.963405586Z","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"1(@)"}
+{"time":"2026-08-10T17:39:43.361387777Z","level":"INFO","msg":"handleInformInit: received","streamId":"0810_173941","id":"1(@)"}
+{"time":"2026-08-10T17:39:43.739649763Z","level":"INFO","msg":"handleInformInit: stream started","streamId":"0810_173941","id":"1(@)"}
+{"time":"2026-08-10T17:39:49.360125373Z","level":"INFO","msg":"connection: cancelling request","id":"1(@)","requestId":"cfaen13by5xz"}
+{"time":"2026-08-10T17:40:31.31512658Z","level":"INFO","msg":"handleInformTeardown: server teardown initiated","id":"1(@)"}
+{"time":"2026-08-10T17:40:31.315178775Z","level":"INFO","msg":"connection: closing","id":"1(@)"}
+{"time":"2026-08-10T17:40:31.315198213Z","level":"INFO","msg":"server is shutting down"}
+{"time":"2026-08-10T17:40:31.315221226Z","level":"INFO","msg":"connection: closed successfully","id":"1(@)"}
+{"time":"2026-08-10T17:40:31.315196578Z","level":"INFO","msg":"processOutgoingData: finished","id":"1(@)"}
+{"time":"2026-08-10T17:40:31.315270828Z","level":"INFO","msg":"server: listener closed","addr":{"Name":"/tmp/wandb-45-79-1042975524/socket","Net":"unix"}}
+{"time":"2026-08-10T17:40:33.071851685Z","level":"INFO","msg":"handleInformTeardown: server shutdown complete","id":"1(@)"}
+{"time":"2026-08-10T17:40:33.071870918Z","level":"INFO","msg":"connection: ManageConnectionData: connection closed","id":"1(@)"}
+{"time":"2026-08-10T17:40:33.071877767Z","level":"INFO","msg":"server is closed"}

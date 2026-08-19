@@ -1,0 +1,564 @@
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+`Trainer(limit_train_batches=1.0)` was configured so 100% of the batches per epoch will be used..
+`Trainer(limit_val_batches=1.0)` was configured so 100% of the batches will be used..
+`Trainer(val_check_interval=1.0)` was configured so validation will run at the end of the training epoch..
+[rank: 0] Global seed set to 2022
+Initializing distributed: GLOBAL_RANK: 0, MEMBER: 1/1
+----------------------------------------------------------------------------------------------------
+distributed_backend=nccl
+All distributed processes registered. Starting with 1 processes
+----------------------------------------------------------------------------------------------------
+
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+[2026-07-29 00:51:19,769][cross_view_transformer.callbacks.gitdiff_callback][INFO] -
+==================================================
+Not a git repository or git diff failed
+==================================================
+experiment:
+  project: cross_view_transformers_test
+  uuid: '0729_005117'
+  save_dir: /workspace/logs/
+  seed: 2022
+  checkpoint_interval: 1000
+  log_image_interval: 500
+loader:
+  batch_size: 16
+  num_workers: 0
+  pin_memory: true
+optimizer:
+  lr: 0.0001
+  weight_decay: 1.0e-07
+scheduler:
+  div_factor: 10
+  pct_start: 0.3
+  final_div_factor: 10
+  max_lr: 0.0001
+  total_steps: 210990
+  cycle_momentum: false
+trainer:
+  max_epochs: 30
+  log_every_n_steps: 50
+  accelerator: gpu
+  devices: -1
+  precision: 32
+  limit_train_batches: 1.0
+  limit_val_batches: 1.0
+  check_val_every_n_epoch: 1
+  val_check_interval: 1.0
+  num_sanity_val_steps: 0
+  gradient_clip_val: 5.0
+  sync_batchnorm: false
+model:
+  _target_: cross_view_transformer.model.cvt.CrossViewTransformer
+  dim_last: 64
+  outputs:
+    bev:
+    - 0
+    - 9
+  encoder:
+    _target_: cross_view_transformer.model.encoder.Encoder
+    dim: 128
+    scale: 1.0
+    middle:
+    - 2
+    - 2
+    backbone:
+      _target_: cross_view_transformer.model.backbones.efficientnet.EfficientNetExtractor
+      model_name: efficientnet-b0
+      layer_names:
+      - reduction_2
+      - reduction_4
+      image_height: 640
+      image_width: 360
+    cross_view:
+      heads: 4
+      dim_head: 32
+      qkv_bias: true
+      skip: true
+      no_image_features: false
+      image_height: 640
+      image_width: 360
+    bev_embedding:
+      sigma: 1.0
+      bev_height: 200
+      bev_width: 200
+      h_meters: 20.0
+      w_meters: 20.0
+      offset: 0.0
+      decoder_blocks:
+      - 128
+      - 128
+      - 64
+  decoder:
+    _target_: cross_view_transformer.model.decoder.Decoder
+    dim: 128
+    blocks:
+    - 128
+    - 128
+    - 64
+    residual: true
+    factor: 2
+data:
+  dataset: indoor
+  dataset_dir: /workspace/datasets/indoor_consolidated
+  labels_dir: /workspace/datasets/indoor_consolidated
+  split: train
+  batch_size: 1
+  num_workers: 4
+  num_classes: 9
+  version: v1.0
+  image:
+    h: 640
+    w: 360
+    top_crop: 0
+  bev:
+    h: 200
+    w: 200
+    h_meters: 20.0
+    w_meters: 20.0
+    offset: 0.0
+  cameras:
+  - fisheye_left
+  - fisheye_right
+  - zed_left
+  - zed_right
+  label_indices:
+  - - 0
+  - - 1
+  - - 2
+  - - 3
+  - - 4
+  - - 5
+  - - 6
+  - - 7
+  - - 8
+  augment: strong
+visualization:
+  _target_: cross_view_transformer.visualizations.nuscenes_viz.NuScenesViz
+  label_indices:
+  - - 0
+  - - 1
+  - - 2
+  - - 3
+  - - 4
+  - - 5
+  - - 6
+  - - 7
+  - - 8
+loss:
+  bce_weight: 0.0
+  bce:
+    _target_: cross_view_transformer.losses.BinarySegmentationLoss
+    label_indices:
+    - - 0
+    - - 1
+    - - 2
+    - - 3
+    - - 4
+    - - 5
+    - - 6
+    - - 7
+    - - 8
+    gamma: 0.0
+    alpha: -1.0
+  focal_weight: 1.0
+  focal:
+    _target_: cross_view_transformer.losses.BinarySegmentationLoss
+    label_indices:
+    - - 0
+    - - 1
+    - - 2
+    - - 3
+    - - 4
+    - - 5
+    - - 6
+    - - 7
+    - - 8
+    gamma: 2.0
+    alpha: -1.0
+metrics:
+  iou:
+    _target_: cross_view_transformer.metrics.IoUMetric
+    label_indices:
+    - - 0
+    - - 1
+    - - 2
+    - - 3
+    - - 4
+    - - 5
+    - - 6
+    - - 7
+    - - 8
+
+==================================================
+
+  | Name      | Type                 | Params
+---------------------------------------------------
+0 | backbone  | CrossViewTransformer | 832 K
+1 | loss_func | MultipleLoss         | 0
+2 | metrics   | MetricCollection     | 0
+---------------------------------------------------
+832 K     Trainable params
+0         Non-trainable params
+832 K     Total params
+3.332     Total estimated model params size (MB)
+
+Aviso: Frame 1760532874.704857 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532874.704857.png
+Aviso: Frame 1760532874.804862 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532874.804862.png
+Aviso: Frame 1760532876.505075 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532876.505075.png
+Aviso: Frame 1760532876.738464 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532876.738464.png
+Aviso: Frame 1760532878.638560 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532878.638560.png
+Aviso: Frame 1760532878.738565 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532878.738565.png
+Aviso: Frame 1760532879.338624 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532879.338624.png
+Aviso: Frame 1760532881.438820 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532881.438820.png
+Aviso: Frame 1760532881.638830 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532881.638830.png
+Aviso: Frame 1760532882.138852 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532882.138852.png
+Aviso: Frame 1760532883.939060 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532883.939060.png
+Aviso: Frame 1760532884.139066 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532884.139066.png
+Aviso: Frame 1760532885.039105 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532885.039105.png
+Aviso: Frame 1760532887.339332 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532887.339332.png
+Aviso: Frame 1760532887.639344 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532887.639344.png
+Aviso: Frame 1760532887.739356 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532887.739356.png
+Aviso: Frame 1760532890.339589 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532890.339589.png
+Aviso: Frame 1760532890.639603 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532890.639603.png
+Aviso: Frame 1760532891.239630 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532891.239630.png
+Aviso: Frame 1760532893.473227 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532893.473227.png
+Aviso: Frame 1760532894.073253 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532894.073253.png
+Aviso: Frame 1760532895.473315 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532895.473315.png
+Aviso: Frame 1760532895.573320 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532895.573320.png
+Aviso: Frame 1760532896.173347 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532896.173347.png
+Aviso: Frame 1760532898.473574 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532898.473574.png
+Aviso: Frame 1760532898.573578 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532898.573578.png
+Aviso: Frame 1760532898.773587 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532898.773587.png
+Aviso: Frame 1760532898.873591 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532898.873591.png
+Aviso: Frame 1760532902.473876 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532902.473876.png
+Aviso: Frame 1760532902.573879 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532902.573879.png
+Aviso: Frame 1760532904.474096 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532904.474096.png
+Aviso: Frame 1760532904.574101 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532904.574101.png
+Aviso: Frame 1760532906.774334 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532906.774334.png
+Aviso: Frame 1760532906.874339 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532906.874339.png
+Aviso: Frame 1760532907.174354 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532907.174354.png
+Aviso: Frame 1760532907.274358 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532907.274358.png
+Aviso: Frame 1760532911.474690 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532911.474690.png
+Aviso: Frame 1760532911.574695 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532911.574695.png
+Aviso: Frame 1760532911.774707 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532911.774707.png
+Aviso: Frame 1760532914.874983 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532914.874983.png
+Aviso: Frame 1760532915.074994 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532915.074994.png
+Aviso: Frame 1760532917.075218 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532917.075218.png
+Aviso: Frame 1760532917.275228 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532917.275228.png
+Aviso: Frame 1760532917.475237 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532917.475237.png
+Aviso: Frame 1760532917.575242 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532917.575242.png
+Aviso: Frame 1760532921.275551 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532921.275551.png
+Aviso: Frame 1760532921.575564 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532921.575564.png
+Aviso: Frame 1760532923.075763 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532923.075763.png
+Aviso: Frame 1760532923.775800 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532923.775800.png
+Aviso: Frame 1760532923.975809 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532923.975809.png
+Aviso: Frame 1760532925.776022 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532925.776022.png
+Aviso: Frame 1760532925.976031 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532925.976031.png
+Aviso: Frame 1760532926.176045 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532926.176045.png
+Aviso: Frame 1760532928.776295 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532928.776295.png
+Aviso: Frame 1760532928.976305 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532928.976305.png
+Aviso: Frame 1760532929.176316 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532929.176316.png
+Aviso: Frame 1760532929.576335 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532929.576335.png
+Aviso: Frame 1760532932.576609 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532932.576609.png
+Aviso: Frame 1760532932.776618 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532932.776618.png
+Aviso: Frame 1760532933.076632 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532933.076632.png
+Aviso: Frame 1760532935.510127 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532935.510127.png
+Aviso: Frame 1760532935.610258 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532935.610258.png
+Aviso: Frame 1760532935.710261 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532935.710261.png
+Aviso: Frame 1760532938.510401 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532938.510401.png
+Aviso: Frame 1760532938.610405 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532938.610405.png
+Aviso: Frame 1760532940.410619 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532940.410619.png
+Aviso: Frame 1760532941.210658 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532941.210658.png
+Aviso: Frame 1760532941.310666 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532941.310666.png
+Aviso: Frame 1760532943.410893 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532943.410893.png
+Aviso: Frame 1760532943.610903 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532943.610903.png
+Aviso: Frame 1760532944.110927 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532944.110927.png
+Aviso: Frame 1760532946.411165 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532946.411165.png
+Aviso: Frame 1760532947.011194 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532947.011194.png
+Aviso: Frame 1760532947.311209 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532947.311209.png
+Aviso: Frame 1760532949.611448 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532949.611448.png
+Aviso: Frame 1760532949.711452 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532949.711452.png
+Aviso: Frame 1760532949.911462 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532949.911462.png
+Aviso: Frame 1760532952.911735 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532952.911735.png
+Aviso: Frame 1760532953.011741 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532953.011741.png
+Aviso: Frame 1760532953.211750 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532953.211750.png
+Aviso: Frame 1760532953.311755 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532953.311755.png
+Aviso: Frame 1760532957.612090 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532957.612090.png
+Aviso: Frame 1760532957.712095 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532957.712095.png
+Aviso: Frame 1760532959.612314 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532959.612314.png
+Aviso: Frame 1760532959.712319 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532959.712319.png
+Aviso: Frame 1760532960.412366 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532960.412366.png
+Aviso: Frame 1760532962.312572 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532962.312572.png
+Aviso: Frame 1760532963.312621 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532963.312621.png
+Aviso: Frame 1760532963.712641 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532963.712641.png
+Aviso: Frame 1760532965.712865 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532965.712865.png
+Aviso: Frame 1760532965.912874 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532965.912874.png
+Aviso: Frame 1760532966.412898 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532966.412898.png
+Aviso: Frame 1760532968.513129 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532968.513129.png
+Aviso: Frame 1760532969.313177 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532969.313177.png
+Aviso: Frame 1760532969.513193 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532969.513193.png
+Aviso: Frame 1760532971.713409 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532971.713409.png
+Aviso: Frame 1760532972.313439 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532972.313439.png
+Aviso: Frame 1760532972.413444 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532972.413444.png
+Aviso: Frame 1760532972.713459 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532972.713459.png
+Aviso: Frame 1760532975.713732 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532975.713732.png
+Aviso: Frame 1760532975.913742 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532975.913742.png
+Aviso: Frame 1760532976.013754 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532976.013754.png
+Aviso: Frame 1760532976.213757 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532976.213757.png
+Aviso: Frame 1760532979.714053 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532979.714053.png
+Aviso: Frame 1760532979.914064 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532979.914064.png
+Aviso: Frame 1760532980.014068 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532980.014068.png
+Aviso: Frame 1760532982.614321 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532982.614321.png
+Aviso: Frame 1760532982.714326 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532982.714326.png
+Aviso: Frame 1760532983.314357 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532983.314357.png
+Aviso: Frame 1760532985.414584 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532985.414584.png
+Aviso: Frame 1760532986.014614 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532986.014614.png
+Aviso: Frame 1760532986.214623 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532986.214623.png
+Aviso: Frame 1760532989.014888 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532989.014888.png
+Aviso: Frame 1760532989.314903 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532989.314903.png
+Aviso: Frame 1760532991.315129 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532991.315129.png
+Aviso: Frame 1760532991.415131 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532991.415131.png
+Aviso: Frame 1760532991.615141 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532991.615141.png
+Aviso: Frame 1760532994.715417 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532994.715417.png
+Aviso: Frame 1760532995.415452 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532995.415452.png
+Aviso: Frame 1760532996.615636 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532996.615636.png
+Aviso: Frame 1760532997.015656 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532997.015656.png
+Aviso: Frame 1760532999.315770 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532999.315770.png
+Aviso: Frame 1760532999.915923 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760532999.915923.png
+Aviso: Frame 1760533000.015928 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533000.015928.png
+Aviso: Frame 1760533000.415949 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533000.415949.png
+Aviso: Frame 1760533002.416050 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533002.416050.png
+Aviso: Frame 1760533004.316266 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533004.316266.png
+Aviso: Frame 1760533004.416271 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533004.416271.png
+Aviso: Frame 1760533005.216310 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533005.216310.png
+Aviso: Frame 1760533007.316539 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533007.316539.png
+Aviso: Frame 1760533007.416543 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533007.416543.png
+Aviso: Frame 1760533007.616554 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533007.616554.png
+Aviso: Frame 1760533007.716560 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533007.716560.png
+Aviso: Frame 1760533011.416865 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533011.416865.png
+Aviso: Frame 1760533011.716879 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533011.716879.png
+Aviso: Frame 1760533013.417088 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533013.417088.png
+Aviso: Frame 1760533013.617097 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533013.617097.png
+Aviso: Frame 1760533013.917113 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533013.917113.png
+Aviso: Frame 1760533016.417361 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533016.417361.png
+Aviso: Frame 1760533016.617370 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533016.617370.png
+Aviso: Frame 1760533018.617594 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533018.617594.png
+Aviso: Frame 1760533019.217623 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533019.217623.png
+Aviso: Frame 1760533019.317629 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533019.317629.png
+Aviso: Frame 1760533019.417633 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533019.417633.png
+Aviso: Frame 1760533022.717922 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533022.717922.png
+Aviso: Frame 1760533023.217945 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533023.217945.png
+Aviso: Frame 1760533024.718019 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533024.718019.png
+Aviso: Frame 1760533024.918030 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533024.918030.png
+Aviso: Frame 1760533025.518185 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533025.518185.png
+Aviso: Frame 1760533027.518282 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533027.518282.png
+Aviso: Frame 1760533028.318447 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533028.318447.png
+Aviso: Frame 1760533028.518457 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533028.518457.png
+Aviso: Frame 1760533030.718565 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533030.718565.png
+Aviso: Frame 1760533030.918577 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533030.918577.png
+Aviso: Frame 1760533031.518729 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533031.518729.png
+Aviso: Frame 1760533033.718837 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533033.718837.png
+Aviso: Frame 1760533033.918847 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533033.918847.png
+Aviso: Frame 1760533034.518880 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533034.518880.png
+Aviso: Frame 1760533036.719110 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533036.719110.png
+Aviso: Frame 1760533036.919119 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533036.919119.png
+Aviso: Frame 1760533037.019124 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533037.019124.png
+Aviso: Frame 1760533037.219135 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533037.219135.png
+Aviso: Frame 1760533037.452532 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533037.452532.png
+Aviso: Frame 1760533041.552848 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533041.552848.png
+Aviso: Frame 1760533042.353012 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533042.353012.png
+Aviso: Frame 1760533042.453017 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533042.453017.png
+Aviso: Frame 1760533042.753032 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533042.753032.png
+Aviso: Frame 1760533044.553121 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533044.553121.png
+Aviso: Frame 1760533046.453339 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533046.453339.png
+Aviso: Frame 1760533046.553368 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533046.553368.png
+Aviso: Frame 1760533046.753354 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533046.753354.png
+Aviso: Frame 1760533049.453612 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533049.453612.png
+Aviso: Frame 1760533049.553616 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533049.553616.png
+Aviso: Frame 1760533049.753626 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533049.753626.png
+Aviso: Frame 1760533051.453711 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533051.453711.png
+Aviso: Frame 1760533053.153919 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533053.153919.png
+Aviso: Frame 1760533054.153969 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533054.153969.png
+Aviso: Frame 1760533054.253974 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533054.253974.png
+Aviso: Frame 1760533057.154240 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533057.154240.png
+Aviso: Frame 1760533057.454256 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533057.454256.png
+Aviso: Frame 1760533057.554262 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533057.554262.png
+Aviso: Frame 1760533060.554534 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533060.554534.png
+Aviso: Frame 1760533061.354572 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533061.354572.png
+Aviso: Frame 1760533061.454578 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533061.454578.png
+Aviso: Frame 1760533062.254743 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533062.254743.png
+Aviso: Frame 1760533064.154835 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533064.154835.png
+Aviso: Frame 1760533064.254842 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533064.254842.png
+Aviso: Frame 1760533065.055004 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533065.055004.png
+Aviso: Frame 1760533065.155010 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533065.155010.png
+Aviso: Frame 1760533067.855144 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533067.855144.png
+Aviso: Frame 1760533068.455296 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533068.455296.png
+Aviso: Frame 1760533069.355341 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533069.355341.png
+Aviso: Frame 1760533070.055376 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533070.055376.png
+Aviso: Frame 1760533070.855415 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533070.855415.png
+Aviso: Frame 1760533071.155434 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533071.155434.png
+Aviso: Frame 1760533071.955596 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533071.955596.png
+Aviso: Frame 1760533073.455667 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533073.455667.png
+Aviso: Frame 1760533073.655678 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533073.655678.png
+Aviso: Frame 1760533074.055697 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533074.055697.png
+Aviso: Frame 1760533076.055923 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533076.055923.png
+Aviso: Frame 1760533076.755957 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533076.755957.png
+Aviso: Frame 1760533076.855964 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533076.855964.png
+Aviso: Frame 1760533077.455993 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533077.455993.png
+Aviso: Frame 1760533079.456219 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533079.456219.png
+Aviso: Frame 1760533080.056248 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533080.056248.png
+Aviso: Frame 1760533080.856288 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533080.856288.png
+Aviso: Frame 1760533081.756459 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533081.756459.png
+Aviso: Frame 1760533082.556500 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533082.556500.png
+Aviso: Frame 1760533082.756510 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533082.756510.png
+Aviso: Frame 1760533083.656557 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533083.656557.png
+Aviso: Frame 1760533085.156754 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533085.156754.png
+Aviso: Frame 1760533085.456773 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533085.456773.png
+Aviso: Frame 1760533085.856792 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533085.856792.png
+Aviso: Frame 1760533087.857017 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533087.857017.png
+Aviso: Frame 1760533088.057025 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533088.057025.png
+Aviso: Frame 1760533088.457048 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533088.457048.png
+Aviso: Frame 1760533090.357144 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533090.357144.png
+Aviso: Frame 1760533090.757286 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533090.757286.png
+Aviso: Frame 1760533091.357318 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533091.357318.png
+Aviso: Frame 1760533093.157407 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533093.157407.png
+Aviso: Frame 1760533093.357416 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533093.357416.png
+Aviso: Frame 1760533094.157583 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533094.157583.png
+Aviso: Frame 1760533096.257688 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533096.257688.png
+Aviso: Frame 1760533096.457700 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533096.457700.png
+Aviso: Frame 1760533096.557703 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533096.557703.png
+Aviso: Frame 1760533098.257913 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533098.257913.png
+Aviso: Frame 1760533099.857994 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533099.857994.png
+Aviso: Frame 1760533100.858169 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533100.858169.png
+Aviso: Frame 1760533100.958174 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533100.958174.png
+Aviso: Frame 1760533101.858219 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533101.858219.png
+Aviso: Frame 1760533103.791690 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533103.791690.png
+Aviso: Frame 1760533104.591731 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533104.591731.png
+Aviso: Frame 1760533105.391896 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533105.391896.png
+Aviso: Frame 1760533106.091962 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533106.091962.png
+Aviso: Frame 1760533106.891998 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533106.891998.png
+Aviso: Frame 1760533107.892026 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533107.892026.png
+Aviso: Frame 1760533108.692188 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533108.692188.png
+Aviso: Frame 1760533109.792243 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533109.792243.png
+Aviso: Frame 1760533110.492278 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533110.492278.png
+Aviso: Frame 1760533111.492454 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533111.492454.png
+Aviso: Frame 1760533112.192488 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533112.192488.png
+Aviso: Frame 1760533112.992529 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533112.992529.png
+Aviso: Frame 1760533113.192538 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533113.192538.png
+Aviso: Frame 1760533113.792569 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533113.792569.png
+Aviso: Frame 1760533114.992754 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533114.992754.png
+Aviso: Frame 1760533116.492829 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533116.492829.png
+Aviso: Frame 1760533117.292872 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533117.292872.png
+Aviso: Frame 1760533117.993031 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533117.993031.png
+Aviso: Frame 1760533118.893075 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533118.893075.png
+Aviso: Frame 1760533119.893126 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533119.893126.png
+Aviso: Frame 1760533119.993130 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533119.993130.png
+Aviso: Frame 1760533120.493155 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533120.493155.png
+Aviso: Frame 1760533122.593387 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533122.593387.png
+Aviso: Frame 1760533122.893400 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533122.893400.png
+Aviso: Frame 1760533122.993407 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533122.993407.png
+Aviso: Frame 1760533123.193416 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533123.193416.png
+Aviso: Frame 1760533124.993631 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533124.993631.png
+Aviso: Frame 1760533126.593712 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533126.593712.png
+Aviso: Frame 1760533126.693718 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533126.693718.png
+Aviso: Frame 1760533127.293749 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533127.293749.png
+Aviso: Frame 1760533129.293973 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533129.293973.png
+Aviso: Frame 1760533129.994008 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533129.994008.png
+Aviso: Frame 1760533130.694048 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533130.694048.png
+Aviso: Frame 1760533130.894180 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533130.894180.png
+Aviso: Frame 1760533131.094189 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533131.094189.png
+Aviso: Frame 1760533133.994335 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533133.994335.png
+Aviso: Frame 1760533134.694496 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533134.694496.png
+Aviso: Frame 1760533134.894505 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533134.894505.png
+Aviso: Frame 1760533135.894555 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533135.894555.png
+Aviso: Frame 1760533137.694772 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533137.694772.png
+Aviso: Frame 1760533137.994788 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533137.994788.png
+Aviso: Frame 1760533140.094892 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533140.094892.png
+Aviso: Frame 1760533140.294902 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533140.294902.png
+Aviso: Frame 1760533140.695051 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533140.695051.png
+Aviso: Frame 1760533142.695165 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533142.695165.png
+Aviso: Frame 1760533142.895176 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533142.895176.png
+Aviso: Frame 1760533143.295198 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533143.295198.png
+Aviso: Frame 1760533145.095425 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533145.095425.png
+Aviso: Frame 1760533145.895470 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533145.895470.png
+Aviso: Frame 1760533146.695517 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533146.695517.png
+Aviso: Frame 1760533147.395680 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533147.395680.png
+Aviso: Frame 1760533147.595692 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533147.595692.png
+Aviso: Frame 1760533149.295789 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533149.295789.png
+Aviso: Frame 1760533149.495798 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533149.495798.png
+Aviso: Frame 1760533149.795817 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533149.795817.png
+Aviso: Frame 1760533150.996009 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533150.996009.png
+Aviso: Frame 1760533152.496095 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533152.496095.png
+Aviso: Frame 1760533153.296142 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533153.296142.png
+Aviso: Frame 1760533153.996304 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533153.996304.png
+Aviso: Frame 1760533154.896354 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533154.896354.png
+Aviso: Frame 1760533154.996362 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533154.996362.png
+Aviso: Frame 1760533155.696426 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533155.696426.png
+Aviso: Frame 1760533157.296618 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533157.296618.png
+Aviso: Frame 1760533157.596632 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533157.596632.png
+Aviso: Frame 1760533159.496742 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533159.496742.png
+Aviso: Frame 1760533159.596746 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533159.596746.png
+Aviso: Frame 1760533160.196780 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533160.196780.png
+Aviso: Frame 1760533160.296912 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533160.296912.png
+Aviso: Frame 1760533163.297080 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533163.297080.png
+Aviso: Frame 1760533163.497092 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533163.497092.png
+Aviso: Frame 1760533163.897240 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533163.897240.png
+Aviso: Frame 1760533163.997286 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533163.997286.png
+Aviso: Frame 1760533164.897298 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533164.897298.png
+Aviso: Frame 1760533164.997304 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533164.997304.png
+Aviso: Frame 1760533165.197313 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533165.197313.png
+Aviso: Frame 1760533165.297319 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533165.297319.png
+Aviso: Frame 1760533165.397324 não encontrado em /workspace/datasets/indoor_consolidated/consolidated/data/fisheye_left/1760533165.397324.png
+Error executing job with overrides: ['+experiment=cvt_indoor_vehicle', 'data.dataset_dir=/workspace/datasets/indoor_consolidated', 'data.labels_dir=/workspace/datasets/indoor_consolidated', 'loader.num_workers=0']
+Traceback (most recent call last):
+  File "/workspace/scripts/train.py", line 83, in main
+    trainer.fit(model_module, datamodule=data_module, ckpt_path=ckpt_path)
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 520, in fit
+    call._call_and_handle_interrupt(
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/call.py", line 42, in _call_and_handle_interrupt
+    return trainer.strategy.launcher.launch(trainer_fn, *args, trainer=trainer, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/strategies/launchers/subprocess_script.py", line 92, in launch
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 559, in _fit_impl
+    self._run(model, ckpt_path=ckpt_path)
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 935, in _run
+    results = self._run_stage()
+              ^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py", line 978, in _run_stage
+    self.fit_loop.run()
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/loops/fit_loop.py", line 193, in run
+    self.setup_data()
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/loops/fit_loop.py", line 221, in setup_data
+    train_dataloader = _request_dataloader(source)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/data_connector.py", line 328, in _request_dataloader
+    return data_source.dataloader()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/data_connector.py", line 298, in dataloader
+    return call._call_lightning_datamodule_hook(self.instance.trainer, self.name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/trainer/call.py", line 162, in _call_lightning_datamodule_hook
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/cross_view_transformer/data/data_module.py", line 39, in train_dataloader
+    return self.get_split('train', loader=True, shuffle=shuffle)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/cross_view_transformer/data/data_module.py", line 36, in get_split
+    return torch.utils.data.DataLoader(dataset, shuffle=shuffle, **loader_config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/lightning_fabric/utilities/data.py", line 330, in wrapper
+    init(obj, *args, **kwargs)
+  File "/opt/conda/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 388, in __init__
+    sampler = RandomSampler(dataset, generator=generator)  # type: ignore[arg-type]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/utils/data/sampler.py", line 156, in __init__
+    raise ValueError(
+ValueError: num_samples should be a positive integer value, but got num_samples=0
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.

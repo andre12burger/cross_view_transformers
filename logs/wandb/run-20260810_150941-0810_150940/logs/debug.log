@@ -1,0 +1,45 @@
+2026-08-10 15:09:41,026 INFO    MainThread:44 [wandb_setup.py:_flush():81] Current SDK version is 0.28.0
+2026-08-10 15:09:41,026 INFO    MainThread:44 [wandb_setup.py:_flush():81] Configure stats pid to 44
+2026-08-10 15:09:41,026 INFO    MainThread:44 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2026-08-10 15:09:41,026 INFO    MainThread:44 [wandb_init.py:setup_run_log_directory():725] Logging user logs to /workspace/logs/wandb/run-20260810_150941-0810_150940/logs/debug.log
+2026-08-10 15:09:41,026 INFO    MainThread:44 [wandb_init.py:setup_run_log_directory():726] Logging internal logs to /workspace/logs/wandb/run-20260810_150941-0810_150940/logs/debug-internal.log
+2026-08-10 15:09:41,026 INFO    MainThread:44 [wandb_init.py:init():768] calling init triggers
+2026-08-10 15:09:41,026 INFO    MainThread:44 [wandb_init.py:init():773] wandb.init called with sweep_config: {}
+config: {'_wandb': {}}
+2026-08-10 15:09:41,026 INFO    MainThread:44 [wandb_init.py:init():816] starting backend
+2026-08-10 15:09:41,026 INFO    MainThread:44 [wandb_init.py:init():831] sending inform_init request
+2026-08-10 15:09:41,394 INFO    MainThread:44 [wandb_init.py:init():836] backend started and connected
+2026-08-10 15:09:41,394 INFO    MainThread:44 [wandb_init.py:init():906] updated telemetry
+2026-08-10 15:09:41,395 INFO    MainThread:44 [wandb_init.py:init():929] communicating run to backend with 90.0 second timeout
+2026-08-10 15:09:41,930 INFO    MainThread:44 [wandb_init.py:init():974] starting run threads in backend
+2026-08-10 15:09:41,982 INFO    MainThread:44 [wandb_run.py:_console_start():2523] atexit reg
+2026-08-10 15:09:41,982 INFO    MainThread:44 [wandb_run.py:_redirect():2373] redirect: wrap_raw
+2026-08-10 15:09:41,982 INFO    MainThread:44 [wandb_run.py:_redirect():2442] Wrapping output streams.
+2026-08-10 15:09:41,982 INFO    MainThread:44 [wandb_run.py:_redirect():2465] Redirects installed.
+2026-08-10 15:09:41,983 INFO    MainThread:44 [wandb_init.py:init():1012] run started, returning control to user process
+2026-08-10 15:09:42,404 INFO    MainThread:44 [wandb_run.py:_config_callback():1346] config_cb None None {'experiment/project': 'cross_view_transformers_test', 'experiment/uuid': '0810_150940', 'experiment/save_dir': '/workspace/logs/', 'experiment/seed': 2022, 'experiment/checkpoint_interval': 1000, 'experiment/log_image_interval': 500, 'loader/batch_size': 1, 'loader/num_workers': 0, 'loader/pin_memory': True, 'optimizer/lr': 0.0001, 'optimizer/weight_decay': 1e-07, 'scheduler/div_factor': 10, 'scheduler/pct_start': 0.3, 'scheduler/final_div_factor': 10, 'scheduler/max_lr': 0.0001, 'scheduler/total_steps': 210990, 'scheduler/cycle_momentum': False, 'trainer/max_epochs': 30, 'trainer/log_every_n_steps': 50, 'trainer/accelerator': 'gpu', 'trainer/devices': -1, 'trainer/precision': 32, 'trainer/limit_train_batches': 1.0, 'trainer/limit_val_batches': 1.0, 'trainer/check_val_every_n_epoch': 1, 'trainer/val_check_interval': 1.0, 'trainer/num_sanity_val_steps': 0, 'trainer/gradient_clip_val': 5.0, 'trainer/sync_batchnorm': False, 'model/_target_': 'cross_view_transformer.model.cvt.CrossViewTransformer', 'model/dim_last': 64, 'model/outputs/bev': [0, 9], 'model/encoder/_target_': 'cross_view_transformer.model.encoder.Encoder', 'model/encoder/dim': 128, 'model/encoder/scale': 1.0, 'model/encoder/middle': [2, 2], 'model/encoder/backbone/_target_': 'cross_view_transformer.model.backbones.efficientnet.EfficientNetExtractor', 'model/encoder/backbone/model_name': 'efficientnet-b0', 'model/encoder/backbone/layer_names': ['reduction_2', 'reduction_4'], 'model/encoder/backbone/image_height': 720, 'model/encoder/backbone/image_width': 1280, 'model/encoder/cross_view/heads': 4, 'model/encoder/cross_view/dim_head': 32, 'model/encoder/cross_view/qkv_bias': True, 'model/encoder/cross_view/skip': True, 'model/encoder/cross_view/no_image_features': False, 'model/encoder/cross_view/image_height': 720, 'model/encoder/cross_view/image_width': 1280, 'model/encoder/bev_embedding/sigma': 1.0, 'model/encoder/bev_embedding/bev_height': 200, 'model/encoder/bev_embedding/bev_width': 200, 'model/encoder/bev_embedding/h_meters': 20.0, 'model/encoder/bev_embedding/w_meters': 20.0, 'model/encoder/bev_embedding/offset': 0.0, 'model/encoder/bev_embedding/decoder_blocks': [128, 128, 64], 'model/decoder/_target_': 'cross_view_transformer.model.decoder.Decoder', 'model/decoder/dim': 128, 'model/decoder/blocks': [128, 128, 64], 'model/decoder/residual': True, 'model/decoder/factor': 2, 'data/dataset': 'indoor', 'data/dataset_dir': '/workspace/datasets/indoor_consolidated', 'data/labels_dir': '/workspace/datasets/indoor_consolidated', 'data/split': 'train', 'data/batch_size': 1, 'data/num_workers': 4, 'data/num_classes': 9, 'data/version': 'v1.0', 'data/image/h': 720, 'data/image/w': 1280, 'data/image/top_crop': 0, 'data/bev/h': 200, 'data/bev/w': 200, 'data/bev/h_meters': 20.0, 'data/bev/w_meters': 20.0, 'data/bev/offset': 0.0, 'data/cameras': ['fisheye_left', 'fisheye_right', 'zed_left', 'zed_right'], 'data/label_indices': [[0], [1], [2], [3], [4], [5], [6], [7], [8]], 'data/augment': 'strong', 'visualization/_target_': 'cross_view_transformer.visualizations.nuscenes_viz.NuScenesViz', 'visualization/label_indices': [[0], [1], [2], [3], [4], [5], [6], [7], [8]], 'loss/bce_weight': 0.0, 'loss/bce/_target_': 'cross_view_transformer.losses.BinarySegmentationLoss', 'loss/bce/label_indices': [[0], [1], [2], [3], [4], [5], [6], [7], [8]], 'loss/bce/gamma': 0.0, 'loss/bce/alpha': -1.0, 'loss/focal_weight': 1.0, 'loss/focal/_target_': 'cross_view_transformer.losses.BinarySegmentationLoss', 'loss/focal/label_indices': [[0], [1], [2], [3], [4], [5], [6], [7], [8]], 'loss/focal/gamma': 2.0, 'loss/focal/alpha': -1.0, 'metrics/iou/_target_': 'cross_view_transformer.metrics.IoUMetric', 'metrics/iou/label_indices': [[0], [1], [2], [3], [4], [5], [6], [7], [8]]}
+2026-08-10 15:09:42,461 INFO    wandb-AsyncioManager-main:44 [service_client.py:_forward_responses():122] [no run ID] Reached EOF.
+2026-08-10 15:09:42,461 INFO    wandb-AsyncioManager-main:44 [mailbox.py:close():154] [no run ID] Closing mailbox, abandoning 2 handles.
+2026-08-10 15:09:42,462 ERROR   wandb-AsyncioManager-main:44 [asyncio_manager.py:fn_wrap_exceptions():184] Uncaught exception in run_soon callback.
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.11/site-packages/wandb/sdk/lib/asyncio_manager.py", line 182, in fn_wrap_exceptions
+    await fn()
+  File "/opt/conda/lib/python3.11/site-packages/wandb/sdk/lib/run_messages.py", line 90, in loop
+    await asyncio_compat.race(
+  File "/opt/conda/lib/python3.11/site-packages/wandb/sdk/lib/asyncio_compat.py", line 278, in race
+    async with open_task_group(race=True) as tg:
+  File "/opt/conda/lib/python3.11/contextlib.py", line 217, in __aexit__
+    await anext(self.gen)
+  File "/opt/conda/lib/python3.11/site-packages/wandb/sdk/lib/asyncio_compat.py", line 240, in open_task_group
+    await task_group._wait_all(race=race, timeout=exit_timeout)
+  File "/opt/conda/lib/python3.11/site-packages/wandb/sdk/lib/asyncio_compat.py", line 180, in _wait_all
+    raise exc
+  File "/opt/conda/lib/python3.11/site-packages/wandb/sdk/lib/run_messages.py", line 113, in _print_all
+    result = await handle.wait_async(timeout=None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/wandb/sdk/mailbox/mailbox_handle.py", line 127, in wait_async
+    response = await self._handle.wait_async(timeout=timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/wandb/sdk/mailbox/response_handle.py", line 123, in wait_async
+    raise HandleAbandonedError()
+wandb.sdk.mailbox.mailbox_handle.HandleAbandonedError

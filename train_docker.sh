@@ -7,7 +7,7 @@ set -e
 
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 cd "$SCRIPT_DIR"
-INDOOR_SOURCE="/mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/indoor"
+INDOOR_SOURCE="/mnt/53cbd82b-cb4d-4d12-af28-db5560fa258d/datasets/BEVLOG/finetunning"
 
 # Verificar se a imagem existe
 if [[ "$(docker images -q cvt-rtx5090:latest 2> /dev/null)" == "" ]]; then
@@ -29,20 +29,19 @@ docker run --rm \
     -v "$SCRIPT_DIR/logs:/workspace/logs" \
     -v "$SCRIPT_DIR/outputs:/workspace/outputs" \
     -v "$SCRIPT_DIR/.cache:/root/.cache" \
-    -v "$INDOOR_SOURCE:$INDOOR_SOURCE:ro" \
-    -v "/home/bevlog-2/BEVLOG/BEVLOG_benchmark/models/cross_view_transformers/datasets/indoor_consolidated:/workspace/datasets/indoor_consolidated:ro" \
+    -v "/mnt:/mnt:ro" \
+    -v "$INDOOR_SOURCE:/workspace/datasets/indoor_consolidated:ro" \
     -e WANDB_API_KEY="c7ff04049d5cd781e688f17ab60ada654f9323e3" \
     -e PYTHONPATH=/workspace \
     cvt-rtx5090:latest \
     bash -c '
         echo "=== Instalando projeto (modo desenvolvimento) ===" && \
-        pip install -e . && \
+        pip install -e . -q && \
         echo "" && \
         echo "=== Verificando GPU ===" && \
         python -c "import torch; print(f\"PyTorch: {torch.__version__}\"); print(f\"CUDA: {torch.cuda.is_available()}\"); print(f\"GPU: {torch.cuda.get_device_name(0)}\"); print(f\"Compute: {torch.cuda.get_device_capability(0)}\")" && \
         echo "" && \
         echo "=== Iniciando treinamento ===" && \
-        # Dentro do bash -c '...' no seu train_docker.sh
         python scripts/train.py \
             +experiment=cvt_indoor_vehicle \
             data.dataset_dir=/workspace/datasets/indoor_consolidated \

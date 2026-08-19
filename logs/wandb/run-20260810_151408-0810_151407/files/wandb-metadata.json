@@ -1,0 +1,42 @@
+{
+  "os": "Linux-7.0.0-28-generic-x86_64-with-glibc2.35",
+  "python": "CPython 3.11.13",
+  "startedAt": "2026-08-10T15:14:08.818436Z",
+  "args": [
+    "+experiment=cvt_indoor_vehicle",
+    "data.dataset_dir=/workspace/datasets/indoor_consolidated",
+    "data.labels_dir=/workspace/datasets/indoor_consolidated",
+    "loader.num_workers=0"
+  ],
+  "program": "/workspace/scripts/train.py",
+  "codePath": "scripts/train.py",
+  "codePathLocal": "scripts/train.py",
+  "email": "andreburger.furg@gmail.com",
+  "root": "/workspace/logs/",
+  "host": "8ac47ff0ec7c",
+  "executable": "/opt/conda/bin/python",
+  "cpu_count": 10,
+  "cpu_count_logical": 10,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "gpu_count": 1,
+  "disk": {
+    "/": {
+      "total": "982240026624",
+      "used": "650638340096"
+    }
+  },
+  "memory": {
+    "total": "66650763264"
+  },
+  "gpu_nvidia": [
+    {
+      "name": "NVIDIA GeForce RTX 5090",
+      "memoryTotal": "34190917632",
+      "cudaCores": 21760,
+      "architecture": "Blackwell",
+      "uuid": "GPU-c54f58c1-3451-35fb-b712-6729c6479cfb"
+    }
+  ],
+  "cudaVersion": "13.0",
+  "writerId": "1bm0508pjnf090owq3telz8o28a65fge"
+}

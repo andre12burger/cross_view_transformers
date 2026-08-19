@@ -1,0 +1,277 @@
+_wandb:
+    value:
+        cli_version: 0.28.0
+        e:
+            ars2vq2dzre28b0ornp9iemcowv93m8o:
+                args:
+                    - +experiment=cvt_indoor_vehicle
+                    - data.dataset_dir=/workspace/datasets/indoor_consolidated
+                    - data.labels_dir=/workspace/datasets/indoor_consolidated
+                    - loader.num_workers=0
+                codePath: scripts/train.py
+                codePathLocal: scripts/train.py
+                cpu_count: 10
+                cpu_count_logical: 10
+                cudaVersion: "13.2"
+                disk:
+                    /:
+                        total: "982240026624"
+                        used: "619252142080"
+                email: andreburger.furg@gmail.com
+                executable: /opt/conda/bin/python
+                gpu: NVIDIA GeForce RTX 5090
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Blackwell
+                      cudaCores: 21760
+                      memoryTotal: "34190917632"
+                      name: NVIDIA GeForce RTX 5090
+                      uuid: GPU-c54f58c1-3451-35fb-b712-6729c6479cfb
+                host: 53800ed7e617
+                memory:
+                    total: "66654085120"
+                os: Linux-6.17.0-35-generic-x86_64-with-glibc2.35
+                program: /workspace/scripts/train.py
+                python: CPython 3.11.13
+                root: /workspace/logs/
+                startedAt: "2026-06-25T20:53:27.628072Z"
+                writerId: ars2vq2dzre28b0ornp9iemcowv93m8o
+        m:
+            - "1": trainer/global_step
+              "6":
+                - 3
+              "7": []
+            - "2": '*'
+              "5": 1
+              "6":
+                - 1
+              "7": []
+        python_version: 3.11.13
+        t:
+            "1":
+                - 1
+                - 9
+                - 41
+                - 50
+                - 103
+            "2":
+                - 1
+                - 9
+                - 41
+                - 50
+                - 103
+            "3":
+                - 7
+                - 14
+                - 41
+                - 66
+            "4": 3.11.13
+            "5": 0.28.0
+            "12": 0.28.0
+            "13": linux-x86_64
+data/augment:
+    value: none
+data/bev/h:
+    value: 200
+data/bev/h_meters:
+    value: 100
+data/bev/offset:
+    value: 0
+data/bev/w:
+    value: 200
+data/bev/w_meters:
+    value: 100
+data/cameras:
+    value:
+        - - fisheye_left
+          - fisheye_right
+          - zed_left
+          - zed_right
+data/dataset:
+    value: nuscenes_generated
+data/dataset_dir:
+    value: /workspace/datasets/indoor_consolidated
+data/image/h:
+    value: 1280
+data/image/top_crop:
+    value: 0
+data/image/w:
+    value: 720
+data/label_indices:
+    value: null
+data/labels_dir:
+    value: /workspace/datasets/indoor_consolidated
+data/num_classes:
+    value: 9
+data/version:
+    value: v1.0-trainval
+experiment/checkpoint_interval:
+    value: 1000
+experiment/log_image_interval:
+    value: 500
+experiment/project:
+    value: cross_view_transformers_test
+experiment/save_dir:
+    value: /workspace/logs/
+experiment/seed:
+    value: 2022
+experiment/uuid:
+    value: "0625_205326"
+loader/batch_size:
+    value: 4
+loader/num_workers:
+    value: 0
+loader/pin_memory:
+    value: true
+loss/center/_target_:
+    value: cross_view_transformer.losses.CenterLoss
+loss/center/gamma:
+    value: 2
+loss/center/min_visibility:
+    value: 2
+loss/center_weight:
+    value: 0.1
+loss/visible/_target_:
+    value: cross_view_transformer.losses.BinarySegmentationLoss
+loss/visible/alpha:
+    value: -1
+loss/visible/gamma:
+    value: 2
+loss/visible/label_indices:
+    value: null
+loss/visible/min_visibility:
+    value: 2
+loss/visible_weight:
+    value: 1
+metrics/iou/_target_:
+    value: cross_view_transformer.metrics.IoUMetric
+metrics/iou/label_indices:
+    value: null
+metrics/iou/min_visibility:
+    value: 2
+metrics/iou_with_occlusions/_target_:
+    value: cross_view_transformer.metrics.IoUMetric
+metrics/iou_with_occlusions/label_indices:
+    value: null
+model/_target_:
+    value: cross_view_transformer.model.cvt.CrossViewTransformer
+model/decoder/_target_:
+    value: cross_view_transformer.model.decoder.Decoder
+model/decoder/blocks:
+    value:
+        - 128
+        - 128
+        - 64
+model/decoder/dim:
+    value: 128
+model/decoder/factor:
+    value: 2
+model/decoder/residual:
+    value: true
+model/dim_last:
+    value: 64
+model/encoder/_target_:
+    value: cross_view_transformer.model.encoder.Encoder
+model/encoder/backbone/_target_:
+    value: cross_view_transformer.model.backbones.efficientnet.EfficientNetExtractor
+model/encoder/backbone/image_height:
+    value: 1280
+model/encoder/backbone/image_width:
+    value: 720
+model/encoder/backbone/layer_names:
+    value:
+        - reduction_2
+        - reduction_4
+model/encoder/backbone/model_name:
+    value: efficientnet-b4
+model/encoder/bev_embedding/bev_height:
+    value: 200
+model/encoder/bev_embedding/bev_width:
+    value: 200
+model/encoder/bev_embedding/decoder_blocks:
+    value:
+        - 128
+        - 128
+        - 64
+model/encoder/bev_embedding/h_meters:
+    value: 100
+model/encoder/bev_embedding/offset:
+    value: 0
+model/encoder/bev_embedding/sigma:
+    value: 1
+model/encoder/bev_embedding/w_meters:
+    value: 100
+model/encoder/cross_view/dim_head:
+    value: 32
+model/encoder/cross_view/heads:
+    value: 4
+model/encoder/cross_view/image_height:
+    value: 1280
+model/encoder/cross_view/image_width:
+    value: 720
+model/encoder/cross_view/no_image_features:
+    value: false
+model/encoder/cross_view/qkv_bias:
+    value: true
+model/encoder/cross_view/skip:
+    value: true
+model/encoder/dim:
+    value: 128
+model/encoder/middle:
+    value:
+        - 2
+        - 2
+model/encoder/scale:
+    value: 1
+model/outputs/bev:
+    value:
+        - 0
+        - 1
+model/outputs/center:
+    value:
+        - 1
+        - 2
+optimizer/lr:
+    value: 0.004
+optimizer/weight_decay:
+    value: 1e-07
+scheduler/cycle_momentum:
+    value: false
+scheduler/div_factor:
+    value: 10
+scheduler/final_div_factor:
+    value: 10
+scheduler/max_lr:
+    value: 0.004
+scheduler/pct_start:
+    value: 0.3
+scheduler/total_steps:
+    value: 210990
+trainer/accelerator:
+    value: gpu
+trainer/check_val_every_n_epoch:
+    value: 1
+trainer/devices:
+    value: -1
+trainer/gradient_clip_val:
+    value: 5
+trainer/limit_train_batches:
+    value: 1
+trainer/limit_val_batches:
+    value: 1
+trainer/log_every_n_steps:
+    value: 50
+trainer/max_epochs:
+    value: 30
+trainer/num_sanity_val_steps:
+    value: 0
+trainer/precision:
+    value: 32
+trainer/sync_batchnorm:
+    value: false
+trainer/val_check_interval:
+    value: 1
+visualization/_target_:
+    value: cross_view_transformer.visualizations.nuscenes_viz.NuScenesViz
+visualization/label_indices:
+    value: null

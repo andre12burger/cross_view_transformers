@@ -1,0 +1,3 @@
+- +experiment=cvt_nuscenes_vehicle
+- data.dataset_dir=/workspace/datasets/nuscenes
+- data.labels_dir=/workspace/datasets/cvt_labels_nuscenes

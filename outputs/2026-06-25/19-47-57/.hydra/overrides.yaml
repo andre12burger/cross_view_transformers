@@ -1,0 +1,3 @@
+- +experiment=cvt_indoor_vehicle
+- data.dataset_dir=/workspace/datasets/vision_only_bev_dataset
+- data.labels_dir=/workspace/datasets/cvt_labels_indoor

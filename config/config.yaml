@@ -27,7 +27,7 @@ loader:
 
 # AdamW
 optimizer:
-  lr: 4e-3
+  lr: 1e-4
   weight_decay: 1e-7
 
 # OneCycleLR
@@ -36,12 +36,12 @@ scheduler:
   pct_start: 0.3                                      # reaches lr at 30% of total steps
   final_div_factor: 10                                # ends at lr / 10 / 10
   max_lr: ${optimizer.lr}
-  total_steps: 210990                                 # 30 epochs * ~7033 steps/epoch
+  total_steps: 703300                                 # 100 épocas * ~7033 steps/epoch
   cycle_momentum: False
 
 # lightning trainer
 trainer:
-  max_epochs: 30
+  max_epochs: 100
   log_every_n_steps: 50
 
   # PyTorch Lightning 2.0+ syntax

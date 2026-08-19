@@ -1,0 +1,8 @@
+- +experiment=cvt_indoor_vehicle
+- data.dataset_dir=/workspace/datasets/indoor_consolidated
+- data.labels_dir=/workspace/datasets/indoor_consolidated
+- loader.num_workers=0
+- trainer.max_epochs=1
+- trainer.limit_train_batches=1
+- trainer.limit_val_batches=0
+- trainer.num_sanity_val_steps=0

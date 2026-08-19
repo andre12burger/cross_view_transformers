@@ -1,0 +1,11 @@
+Error executing job with overrides: ['+experiment=cvt_indoor_vehicle', 'data.dataset_dir=/workspace/datasets/indoor_consolidated', 'data.labels_dir=/workspace/datasets/indoor_consolidated', '+trainer.ckpt_path=/workspace/logs/cross_view_transformers_test/0701_171938/checkpoints/model.ckpt']
+Traceback (most recent call last):
+  File "/workspace/scripts/train.py", line 78, in main
+    trainer = pl.Trainer(logger=logger,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pytorch_lightning/utilities/argparse.py", line 69, in insert_env_defaults
+    return fn(self, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+TypeError: Trainer.__init__() got an unexpected keyword argument 'ckpt_path'
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.

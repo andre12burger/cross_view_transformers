@@ -1,0 +1,53 @@
+_wandb:
+    value:
+        cli_version: 0.28.0
+        e:
+            xsa3kcgvwak6vxwsxh01aezvwaajgl7p:
+                args:
+                    - +experiment=cvt_indoor_vehicle
+                    - data.dataset_dir=/workspace/datasets/indoor_consolidated
+                    - data.labels_dir=/workspace/datasets/indoor_consolidated
+                    - +trainer.ckpt_path=/workspace/logs/cross_view_transformers_test/0701_171938/checkpoints/model.ckpt
+                codePath: scripts/train.py
+                codePathLocal: scripts/train.py
+                email: andreburger.furg@gmail.com
+                executable: /opt/conda/bin/python3
+                host: 97a2bf2847e5
+                os: Linux-6.17.0-35-generic-x86_64-with-glibc2.35
+                program: /workspace/scripts/train.py
+                python: CPython 3.11.13
+                root: /workspace/logs/
+                startedAt: "2026-07-06T17:51:18.489598Z"
+                writerId: xsa3kcgvwak6vxwsxh01aezvwaajgl7p
+        m:
+            - "1": trainer/global_step
+              "6":
+                - 3
+              "7": []
+            - "2": '*'
+              "5": 1
+              "6":
+                - 1
+              "7": []
+        python_version: 3.11.13
+        t:
+            "1":
+                - 1
+                - 9
+                - 41
+                - 50
+                - 103
+            "2":
+                - 1
+                - 9
+                - 41
+                - 50
+                - 103
+            "3":
+                - 7
+                - 14
+                - 66
+            "4": 3.11.13
+            "5": 0.28.0
+            "12": 0.28.0
+            "13": linux-x86_64

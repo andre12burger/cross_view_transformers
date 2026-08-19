@@ -1,0 +1,4 @@
+- +experiment=cvt_indoor_vehicle
+- data.dataset_dir=/workspace/datasets/indoor_consolidated
+- data.labels_dir=/workspace/datasets/indoor_consolidated
+- +trainer.ckpt_path=/workspace/logs/cross_view_transformers_test/0701_171938/checkpoints/model.ckpt
